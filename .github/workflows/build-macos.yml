@@ -165,7 +165,11 @@ jobs:
           for f in USE_FREETYPE2 USE_MAD USE_OGG USE_VORBIS USE_MPEG2 USE_MT32EMU; do
             grep -q "define $f" config.h || { echo "### $f 未開(arm64) ###"; exit 14; }
           done
-          make -j"$(sysctl -n hw.ncpu)" scummvm-static
+          # ports.mk 的 scummvm-static 把 .a 寫死在 STATICLIBPATH(預設 homebrew)→ 指到自編 prefix;
+          # 它固定要 libbz2.a(freetype 慣例),我們的 freetype 沒開 bz2 → 給空 stub 佔位
+          echo 'int scummvm_bz2_stub_unused;' > /tmp/bz2stub.c
+          cc $CXXFLAGS -c /tmp/bz2stub.c -o /tmp/bz2stub.o && ar crs "$DEPS/lib/libbz2.a" /tmp/bz2stub.o
+          make -j"$(sysctl -n hw.ncpu)" scummvm-static STATICLIBPATH="$DEPS"
 
       - name: configure + make scummvm-static — x86_64(arch -x86_64 走 Rosetta)
         working-directory: ${{ runner.temp }}/scummvm-x86_64
@@ -190,7 +194,9 @@ jobs:
             for f in USE_FREETYPE2 USE_MAD USE_OGG USE_VORBIS USE_MPEG2 USE_MT32EMU; do
               grep -q \"define \$f\" config.h || { echo \"### \$f 未開(x86_64) ###\"; exit 14; }
             done
-            make -j\"\$(sysctl -n hw.ncpu)\" scummvm-static
+            echo 'int scummvm_bz2_stub_unused;' > /tmp/bz2stub-x64.c
+            cc \$CXXFLAGS -c /tmp/bz2stub-x64.c -o /tmp/bz2stub-x64.o && ar crs \"\$DEPS/lib/libbz2.a\" /tmp/bz2stub-x64.o
+            make -j\"\$(sysctl -n hw.ncpu)\" scummvm-static STATICLIBPATH=\"\$DEPS\"
           "
 
       - name: lipo 合併 universal scummvm-static,make bundle 組 ScummVM.app
@@ -203,7 +209,7 @@ jobs:
             -output scummvm-static-universal
           lipo -info scummvm-static-universal | grep -q "arm64"
           lipo -info scummvm-static-universal | grep -q "x86_64"
-          make bundle
+          make bundle STATICLIBPATH="$RUNNER_TEMP/deps-arm64"
           cp scummvm-static-universal ScummVM.app/Contents/MacOS/scummvm
           chmod 755 ScummVM.app/Contents/MacOS/scummvm
 
