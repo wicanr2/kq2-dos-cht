@@ -56,6 +56,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # runner 自帶 homebrew freetype(arm64-only dylib)。ScummVM configure 會把 brew lib
+      # 目錄「前置」進 LDFLAGS,搜尋順序贏過我們的 -L$DEPS/lib → x86_64 弧的 -lfreetype
+      # 連結測試抓到 arm64 dylib 而失敗(實測第六輪:其餘四庫 runner 沒裝所以無此問題)。
+      - name: 移除 runner 自帶的 homebrew freetype
+        run: brew uninstall --ignore-dependencies freetype 2>/dev/null || true
+
       - name: 下載依賴原始碼(SDL2 + 五庫,pinned)
         run: |
           set -euo pipefail
