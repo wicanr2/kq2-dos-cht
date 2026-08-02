@@ -76,6 +76,9 @@ jobs:
             local A="$1" PREFIX="$RUNNER_TEMP/deps-$1" W
             export CFLAGS="-arch $A -mmacosx-version-min=${MIN_OS} -O2"
             export CXXFLAGS="$CFLAGS" LDFLAGS="-arch $A -mmacosx-version-min=${MIN_OS}"
+            # 讓後編的庫(vorbis→ogg)透過 pkg-config 找到前面裝進同一 prefix 的庫;
+            # 不設的話會抓到 homebrew 的 pkg-config 資料庫,vorbis configure 直接 error
+            export PKG_CONFIG_PATH="$PREFIX/lib/pkgconfig"
             mkdir -p "$PREFIX"
 
             W="$RUNNER_TEMP/sdl-$A"; rm -rf "$W"; mkdir -p "$W"
@@ -139,6 +142,7 @@ jobs:
           DEPS="$RUNNER_TEMP/deps-arm64"
           export CXXFLAGS="-arch arm64 -mmacosx-version-min=${MIN_OS} -I$DEPS/include"
           export LDFLAGS="-arch arm64 -mmacosx-version-min=${MIN_OS} -L$DEPS/lib"
+          export PKG_CONFIG_PATH="$DEPS/lib/pkgconfig"
           ./configure --disable-all-engines --enable-engine=agi,ags --disable-detection-full \
             --enable-release $LEAN_FLAGS \
             --with-sdl-prefix="$DEPS" \
@@ -164,6 +168,7 @@ jobs:
             DEPS='$RUNNER_TEMP/deps-x86_64'
             export CXXFLAGS=\"-arch x86_64 -mmacosx-version-min=${MIN_OS} -I\$DEPS/include\"
             export LDFLAGS=\"-arch x86_64 -mmacosx-version-min=${MIN_OS} -L\$DEPS/lib\"
+            export PKG_CONFIG_PATH=\"\$DEPS/lib/pkgconfig\"
             ./configure --disable-all-engines --enable-engine=agi,ags --disable-detection-full \
               --enable-release $LEAN_FLAGS \
               --with-sdl-prefix=\"\$DEPS\" \
