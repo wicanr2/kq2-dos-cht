@@ -1,0 +1,205 @@
+diff --git a/engines/ags/engine/ac/character_info_engine.cpp b/engines/ags/engine/ac/character_info_engine.cpp
+index aea123a4..8897db13 100644
+--- a/engines/ags/engine/ac/character_info_engine.cpp
++++ b/engines/ags/engine/ac/character_info_engine.cpp
+@@ -64,6 +64,12 @@ int CharacterInfo::get_blocking_bottom() const {
+ }
+ 
+ void CharacterInfo::FixupCurrentLoopAndFrame() {
++	// 2.x-era games may carry characters that were never assigned a view
++	// (KQ2VGA v2.0 "cBfly" has view == -2, room == -1); the original AGS 2.54
++	// runtime tolerated them, so bail out instead of indexing views[] with a
++	// negative value.
++	if (view < 0)
++		return;
+ 	// If current loop property exceeds number of loops,
+ 	// or if selected loop has no frames, then try select any first loop that has frames.
+ 	// NOTE: although this may seem like a weird solution to a problem,
+diff --git a/engines/ags/engine/ac/room.cpp b/engines/ags/engine/ac/room.cpp
+index 8e4d11f3..6fc03465 100644
+--- a/engines/ags/engine/ac/room.cpp
++++ b/engines/ags/engine/ac/room.cpp
+@@ -57,6 +57,7 @@
+ #include "ags/engine/debugging/debug_log.h"
+ #include "ags/engine/debugging/debugger.h"
+ #include "ags/shared/debugging/out.h"
++#include "common/file.h"
+ #include "ags/shared/game/room_version.h"
+ #include "ags/engine/platform/base/ags_platform_driver.h"
+ #include "ags/plugins/ags_plugin_evts.h"
+@@ -415,6 +416,45 @@ static void reset_temp_room() {
+ }
+ 
+ // forchar = playerchar on NewRoom, or NULL if restore saved game
++// CHT dev tool: dump legacy per-room texts (DisplayMessage tables, hotspot and
++// object names) from every room asset, for building the translation skeleton.
++// Lives here (not in engine.cpp) because room_file/room_struct headers clash
++// with main_game_file.h over the UStream typedef.
++void cht_dump_room_texts() {
++	Common::DumpFile out;
++	if (!out.open("cht_ags_roomtexts.tsv"))
++		return;
++	auto emit = [&out](const char *src, const String &text) {
++		if (text.IsNullOrSpace())
++			return;
++		String esc = text;
++		esc.Replace("\t", "\\t");
++		esc.Replace("\n", "\\n");
++		esc.Replace("\r", "");
++		out.writeString(Common::String::format("%s\t%s\n", src, esc.GetCStr()));
++	};
++	for (int rn = 0; rn < 1000; ++rn) {
++		String fname = String::FromFormat("room%d.crm", rn);
++		if (!_GP(AssetMgr)->DoesAssetExist(fname))
++			continue;
++		RoomStruct rs;
++		rs.GameID = NO_GAME_ID_IN_ROOM_FILE;
++		load_room(fname, &rs, _GP(game).IsLegacyHiRes(), _GP(game).SpriteInfos);
++		char tag[32];
++		snprintf(tag, sizeof(tag), "roommsg:%d", rn);
++		for (size_t i = 0; i < rs.MessageCount; ++i)
++			emit(tag, rs.Messages[i]);
++		snprintf(tag, sizeof(tag), "hotspot:%d", rn);
++		for (size_t i = 0; i < rs.HotspotCount; ++i)
++			emit(tag, rs.Hotspots[i].Name);
++		snprintf(tag, sizeof(tag), "roomobj:%d", rn);
++		for (size_t i = 0; i < rs.Objects.size(); ++i)
++			emit(tag, rs.Objects[i].Name);
++	}
++	out.close();
++	Debug::Printf(kDbgMsg_Info, "CHT: room texts dumped to cht_ags_roomtexts.tsv");
++}
++
+ void load_new_room(int newnum, CharacterInfo *forchar) {
+ 
+ 	debug_script_log("Loading room %d", newnum);
+diff --git a/engines/ags/engine/main/engine.cpp b/engines/ags/engine/main/engine.cpp
+index bb406b57..7b556b10 100644
+--- a/engines/ags/engine/main/engine.cpp
++++ b/engines/ags/engine/main/engine.cpp
+@@ -75,6 +75,11 @@
+ #include "ags/shared/util/string_utils.h"
+ #include "ags/ags.h"
+ #include "ags/globals.h"
++#include "ags/shared/ac/dialog_topic.h"
++#include "ags/shared/gui/gui_button.h"
++#include "ags/shared/gui/gui_label.h"
++#include "common/config-manager.h"
++#include "common/file.h"
+ 
+ namespace AGS3 {
+ 
+@@ -352,6 +357,56 @@ void engine_pre_init_gfx() {
+ 	//_G(platform)->InitialiseAbufAtStartup();
+ }
+ 
++void cht_dump_room_texts(); // defined in ac/room.cpp
++
++// CHT dev tool: dump every game text that can reach get_translation() into
++// a file, for building the .trs/.tra skeleton. Script string tables are NOT
++// covered here (extract those from the compiled scripts, e.g. agsutils);
++// this dump complements them with texts that only live in the game data:
++// global messages, dialog options, legacy dialog speech lines, GUI labels
++// and buttons, character and inventory item names.
++static void cht_dump_game_texts() {
++	Common::DumpFile out;
++	if (!out.open("cht_ags_datatexts.tsv"))
++		return;
++	auto emit = [&out](const char *src, const String &text) {
++		if (text.IsNullOrSpace())
++			return;
++		String esc = text;
++		esc.Replace("\t", "\\t");
++		esc.Replace("\n", "\\n");
++		esc.Replace("\r", "");
++		out.writeString(Common::String::format("%s\t%s\n", src, esc.GetCStr()));
++	};
++	for (int i = 0; i < MAXGLOBALMES; ++i)
++		emit("globalmsg", _GP(game).messages[i]);
++	for (int i = 0; i < _GP(game).numinvitems; ++i)
++		emit("invitem", _GP(game).invinfo[i].name);
++	for (int i = 0; i < _GP(game).numcharacters; ++i)
++		emit("charname", _GP(game).chars[i].name);
++	for (const auto &topic : _G(dialog))
++		for (int i = 0; i < topic.numoptions; ++i)
++			emit("dialogopt", topic.optionnames[i]);
++	for (const auto &line : _G(old_speech_lines))
++		emit("dialogline", line);
++	for (const auto &label : _GP(guilabels))
++		emit("guilabel", label.GetText());
++	for (const auto &button : _GP(guibuts))
++		emit("guibutton", button.GetText());
++	for (int i = 0; i < _GP(game).numfonts; ++i) {
++		const FontInfo &fi = _GP(game).fonts[i];
++		out.writeString(Common::String::format(
++			"#fontinfo\t%d size=%d flags=0x%x sizemult=%d outline=%d\n",
++			i, fi.Size, fi.Flags, fi.SizeMultiplier, fi.Outline));
++	}
++	out.close();
++	// Legacy room texts (DisplayMessage tables, hotspot and object names) live
++	// inside each room file — dumped separately by room.cpp, which can include
++	// room_file.h without the UStream typedef clash.
++	cht_dump_room_texts();
++	Debug::Printf(kDbgMsg_Info, "CHT: game data texts dumped to cht_ags_datatexts.tsv");
++}
++
+ int engine_load_game_data() {
+ 	Debug::Printf("Load game data");
+ 	set_our_eip(-17);
+@@ -361,6 +416,8 @@ int engine_load_game_data() {
+ 		display_game_file_error(err);
+ 		return EXIT_ERROR;
+ 	}
++	if (ConfMan.hasKey("cht_dump_strings") && ConfMan.getBool("cht_dump_strings"))
++		cht_dump_game_texts();
+ 	return 0;
+ }
+ 
+diff --git a/engines/ags/shared/core/asset_manager.cpp b/engines/ags/shared/core/asset_manager.cpp
+index 45d8913b..eadbdb9a 100644
+--- a/engines/ags/shared/core/asset_manager.cpp
++++ b/engines/ags/shared/core/asset_manager.cpp
+@@ -241,7 +241,11 @@ Stream *AssetManager::OpenAsset(const String &asset_name, const String &filter)
+ 		if (s)
+ 			return s;
+ 	}
+-	return nullptr;
++	// CHT: last-resort lookup through ScummVM's SearchMan (stdio_compat resolves
++	// bare names there), so translation files and replacement fonts can be
++	// served from the ScummVM "extrapath" without copying them into the game
++	// directory. Only reached when every asset library missed.
++	return File::OpenFileRead(asset_name);
+ }
+ 
+ Stream *AssetManager::OpenAssetFromLib(const AssetLibEx *lib, const String &asset_name) const {
+diff --git a/engines/ags/shared/font/fonts.cpp b/engines/ags/shared/font/fonts.cpp
+index 6cd44ad2..de70cdf5 100644
+--- a/engines/ags/shared/font/fonts.cpp
++++ b/engines/ags/shared/font/fonts.cpp
+@@ -19,6 +19,7 @@
+  *
+  */
+ 
++#include "common/config-manager.h"
+ #include "common/std/algorithm.h"
+ #include "ags/lib/alfont/alfont.h"
+ #include "common/std/vector.h"
+@@ -99,6 +100,18 @@ static void font_post_init(size_t fontNumber) {
+ 	// and default linespacing; logical height = nominal height is compatible with the old games
+ 	font.Metrics.CompatHeight = (font.Info.Flags & FFLG_REPORTNOMINALHEIGHT) != 0 ?
+ 		font.Metrics.NominalHeight : font.Metrics.RealHeight;
++	// CHT: replacement CJK fonts are taller than the game's nominal font size
++	// (16px glyphs on slots requesting 8), which makes wrapped lines overlap in
++	// the legacy REPORTNOMINALHEIGHT mode. With this config option the logical
++	// height follows the real pixel height instead.
++	if (ConfMan.hasKey("cht_font_realheight") && ConfMan.getBool("cht_font_realheight")) {
++		// RealHeight from alfont underreports in the legacy fixed-height mode;
++		// the full vertical extent (ascender + descender span) is what the
++		// replacement CJK glyphs actually occupy.
++		const int vspan = font.Metrics.VExtent.second - font.Metrics.VExtent.first;
++		font.Metrics.CompatHeight = std::max(std::max(font.Metrics.NominalHeight,
++			font.Metrics.RealHeight), vspan);
++	}
+ 
+ 	if (font.Info.Outline != FONT_OUTLINE_AUTO) {
+ 		font.Info.AutoOutlineThickness = 0;

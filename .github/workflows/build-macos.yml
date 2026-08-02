@@ -1,0 +1,241 @@
+name: build-macos
+
+# 國王密令 II(KQ2)繁中化 — macOS universal(arm64+x86_64)ScummVM.app + .dmg/.tar.gz。
+#
+# 不能在 Linux 交叉編譯 macOS(Apple SDK EULA + codesign/hdiutil 只在 macOS host),
+# 用 macos-14(Apple Silicon)runner 借幾分鐘 build。做法承 KQ1,差異在依賴面:
+# KQ2 的第二軌是 AGS 引擎——
+#   - libmad 是 AGS 的 configure「硬依賴」(engines/ags/configure.engine deps "16bit mad",
+#     缺了整個引擎被安靜跳過,configure 照樣成功);
+#   - FreeType 是倚天 TTF 中文字型(agsfnt*.ttf)的渲染必需(alfont 整包 #ifdef USE_FREETYPE2);
+#   - ogg/vorbis 是語音包 speech.vox / 音樂包 music.vox(內容 OGG);
+#   - libmpeg2 播 AGDI 重製版片頭。
+# 五個庫比照 SDL2「每弧自編靜態 + 統一 prefix」,不用 brew(brew 是 arm64-only dylib)。
+#
+# [HARD] ScummVM configure 不是 autoconf,CXXFLAGS/LDFLAGS 只能當環境變數餵。
+# [HARD] 不用 brew 的 sdl2(2026 起是 sdl2-compat shim,runtime 才 dlopen libSDL3,
+#        dylibbundler 抓不到,玩家端黑畫面)。改自源碼編 pinned 真 SDL2。
+# universal binary 用「每弧各編一次 + lipo -create」,不用單次雙 -arch 塞給 configure。
+#
+# libmad/libmpeg2 是 2004/2008 年的 autoconf 產物,config.guess 不認識 arm64-apple
+# → 先用 freetype tarball 內附的新版 config.guess/config.sub 蓋掉再 configure。
+# libmpeg2 只編 library 本體(libvo 非必需;ScummVM 只連 -lmpeg2)。
+#
+# 中文資料(translation.tsv + Big5 字型 + chinese.tra + 倚天 TTF)不在此 workflow 產生,
+# 由 tools/package_macos_data.sh 在 build 完成後從版控快照注入。
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*-macos']
+
+env:
+  SDL_VER: "2.30.9"
+  FREETYPE_VER: "2.13.3"
+  MAD_VER: "0.15.1b"
+  OGG_VER: "1.3.5"
+  VORBIS_VER: "1.3.7"
+  MPEG2_VER: "0.5.1"
+  MIN_OS: "11.0"
+  # AGI+AGS 精簡:留 ogg/vorbis/mad/mpeg2/freetype2(AGS 軌必需,上面自編),
+  # 其餘外部庫全關(理由同 KQ1:runner 沒有 MacPorts 式靜態 .a,brew 的是 arm64-only)。
+  # zlib 關閉:ScummVM theme zip 是 stored(非 deflate),不需要 zlib 也載得動(KQ1 實證)。
+  LEAN_FLAGS: >-
+    --disable-tremor --disable-flac
+    --disable-faad --disable-mpcdec --disable-openmpt --disable-mikmod
+    --disable-fluidsynth --disable-fluidlite --disable-sonivox
+    --disable-theoradec --disable-vpx --disable-a52
+    --disable-png --disable-jpeg --disable-gif --disable-fribidi
+    --disable-zlib --disable-libcurl --disable-cloud --disable-enet --disable-sdlnet
+    --disable-discord --disable-sparkle --disable-lua
+    --disable-tts --disable-taskbar --disable-system-dialogs --disable-system-printing
+
+jobs:
+  macos-universal:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 下載依賴原始碼(SDL2 + 五庫,pinned)
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o SDL2.tar.gz "https://github.com/libsdl-org/SDL/releases/download/release-${SDL_VER}/SDL2-${SDL_VER}.tar.gz"
+          curl -fsSL -o freetype.tar.xz "https://downloads.sourceforge.net/project/freetype/freetype2/${FREETYPE_VER}/freetype-${FREETYPE_VER}.tar.xz"
+          curl -fsSL -o libmad.tar.gz "https://downloads.sourceforge.net/project/mad/libmad/${MAD_VER}/libmad-${MAD_VER}.tar.gz"
+          curl -fsSL -o libogg.tar.gz "https://downloads.xiph.org/releases/ogg/libogg-${OGG_VER}.tar.gz"
+          curl -fsSL -o libvorbis.tar.gz "https://downloads.xiph.org/releases/vorbis/libvorbis-${VORBIS_VER}.tar.gz"
+          # sourceforge 的 libmpeg2 官方載點已 404,抓 Debian orig tarball(同 0.5.1 內容)
+          curl -fsSL -o libmpeg2.tar.gz "http://deb.debian.org/debian/pool/main/m/mpeg2dec/mpeg2dec_${MPEG2_VER}.orig.tar.gz"
+          ls -la ./*.tar.*
+
+      - name: 自編依賴 — 兩弧各一輪(SDL2 + freetype + mad + ogg + vorbis + mpeg2)
+        run: |
+          set -euo pipefail
+          build_deps() {  # $1 = arch (arm64|x86_64)
+            local A="$1" PREFIX="$RUNNER_TEMP/deps-$1" W
+            export CFLAGS="-arch $A -mmacosx-version-min=${MIN_OS} -O2"
+            export CXXFLAGS="$CFLAGS" LDFLAGS="-arch $A -mmacosx-version-min=${MIN_OS}"
+            mkdir -p "$PREFIX"
+
+            W="$RUNNER_TEMP/sdl-$A"; rm -rf "$W"; mkdir -p "$W"
+            tar xf "$RUNNER_TEMP/SDL2.tar.gz" -C "$W" --strip-components=1
+            (cd "$W" && ./configure --prefix="$PREFIX" --without-x && make -j"$(sysctl -n hw.ncpu)" && make install)
+            # 防呆:真 SDL2 ~2MB,sdl2-compat shim ~0.5MB;otool 查不到 SDL3
+            local SIZE; SIZE=$(stat -f%z "$PREFIX/lib/libSDL2-2.0.0.dylib")
+            echo "$A libSDL2 size=$SIZE"
+            [ "$SIZE" -gt 1000000 ] || { echo "### 疑似 shim ###"; exit 1; }
+            otool -L "$PREFIX/lib/libSDL2-2.0.0.dylib" | grep -qi SDL3 && { echo "### 混入 SDL3 ###"; exit 1; } || true
+
+            W="$RUNNER_TEMP/freetype-$A"; rm -rf "$W"; mkdir -p "$W"
+            tar xf "$RUNNER_TEMP/freetype.tar.xz" -C "$W" --strip-components=1
+            (cd "$W" && ./configure --prefix="$PREFIX" --enable-static --disable-shared \
+               --with-zlib=no --with-png=no --with-harfbuzz=no --with-brotli=no --with-bzip2=no \
+             && make -j"$(sysctl -n hw.ncpu)" && make install)
+            # 留下新版 config.guess/config.sub 給 mad/mpeg2(2004/2008 年的不認識 arm64-apple)
+            cp "$W/builds/unix/config.guess" "$W/builds/unix/config.sub" "$RUNNER_TEMP/"
+
+            W="$RUNNER_TEMP/mad-$A"; rm -rf "$W"; mkdir -p "$W"
+            tar xf "$RUNNER_TEMP/libmad.tar.gz" -C "$W" --strip-components=1
+            (cd "$W" && cp "$RUNNER_TEMP/config.guess" "$RUNNER_TEMP/config.sub" . \
+             && sed -i '' 's/-fforce-mem//' configure \
+             && ./configure --prefix="$PREFIX" --enable-static --disable-shared \
+             && make -j"$(sysctl -n hw.ncpu)" && make install)
+
+            W="$RUNNER_TEMP/ogg-$A"; rm -rf "$W"; mkdir -p "$W"
+            tar xf "$RUNNER_TEMP/libogg.tar.gz" -C "$W" --strip-components=1
+            (cd "$W" && ./configure --prefix="$PREFIX" --enable-static --disable-shared \
+             && make -j"$(sysctl -n hw.ncpu)" && make install)
+
+            W="$RUNNER_TEMP/vorbis-$A"; rm -rf "$W"; mkdir -p "$W"
+            tar xf "$RUNNER_TEMP/libvorbis.tar.gz" -C "$W" --strip-components=1
+            (cd "$W" && ./configure --prefix="$PREFIX" --enable-static --disable-shared \
+               --with-ogg="$PREFIX" && make -j"$(sysctl -n hw.ncpu)" && make install)
+
+            W="$RUNNER_TEMP/mpeg2-$A"; rm -rf "$W"; mkdir -p "$W"
+            tar xf "$RUNNER_TEMP/libmpeg2.tar.gz" -C "$W" --strip-components=1
+            (cd "$W" && cp "$RUNNER_TEMP/config.guess" "$RUNNER_TEMP/config.sub" . \
+             && ./configure --prefix="$PREFIX" --enable-static --disable-shared --disable-sdl \
+             && make -j"$(sysctl -n hw.ncpu)" -C include && make -C include install \
+             && make -j"$(sysctl -n hw.ncpu)" -C libmpeg2 && make -C libmpeg2 install)
+
+            ls "$PREFIX/lib"
+          }
+          build_deps arm64
+          # x86_64 整輪跑在 Rosetta 下(configure 內部 run-test 需要能執行產物)
+          arch -x86_64 /bin/bash -c "$(declare -f build_deps); MIN_OS='${MIN_OS}' RUNNER_TEMP='$RUNNER_TEMP' build_deps x86_64"
+
+      - name: 取得並 patch ScummVM(兩份獨立 checkout,各自 build 一個弧)
+        run: |
+          bash tools/apply_patches.sh "$RUNNER_TEMP/scummvm-arm64"
+          rm -rf "$RUNNER_TEMP/scummvm-x86_64"
+          cp -a "$RUNNER_TEMP/scummvm-arm64" "$RUNNER_TEMP/scummvm-x86_64"
+
+      - name: configure + make scummvm-static — arm64(native)
+        working-directory: ${{ runner.temp }}/scummvm-arm64
+        run: |
+          set -euo pipefail
+          DEPS="$RUNNER_TEMP/deps-arm64"
+          export CXXFLAGS="-arch arm64 -mmacosx-version-min=${MIN_OS} -I$DEPS/include"
+          export LDFLAGS="-arch arm64 -mmacosx-version-min=${MIN_OS} -L$DEPS/lib"
+          ./configure --disable-all-engines --enable-engine=agi,ags --disable-detection-full \
+            --enable-release $LEAN_FLAGS \
+            --with-sdl-prefix="$DEPS" \
+            --with-freetype2-prefix="$DEPS" \
+            --with-mad-prefix="$DEPS" \
+            --with-ogg-prefix="$DEPS" \
+            --with-vorbis-prefix="$DEPS" \
+            --with-mpeg2-prefix="$DEPS"
+          grep -q "^ENABLE_AGI" config.mk && grep -q "^ENABLE_AGS" config.mk || { echo "### agi/ags engine 未編入(arm64) ###"; exit 12; }
+          grep -q "^SDL_BACKEND = 1" config.mk || { echo "### SDL 未偵測到(arm64) ###"; exit 13; }
+          # [HARD] configure 找不到庫只會安靜關掉;AGS 軌五庫逐一反查
+          for f in USE_FREETYPE2 USE_MAD USE_OGG USE_VORBIS USE_MPEG2 USE_MT32EMU; do
+            grep -q "define $f" config.h || { echo "### $f 未開(arm64) ###"; exit 14; }
+          done
+          make -j"$(sysctl -n hw.ncpu)" scummvm-static
+
+      - name: configure + make scummvm-static — x86_64(arch -x86_64 走 Rosetta)
+        working-directory: ${{ runner.temp }}/scummvm-x86_64
+        run: |
+          set -euo pipefail
+          arch -x86_64 /bin/bash -c "
+            set -euo pipefail
+            DEPS='$RUNNER_TEMP/deps-x86_64'
+            export CXXFLAGS=\"-arch x86_64 -mmacosx-version-min=${MIN_OS} -I\$DEPS/include\"
+            export LDFLAGS=\"-arch x86_64 -mmacosx-version-min=${MIN_OS} -L\$DEPS/lib\"
+            ./configure --disable-all-engines --enable-engine=agi,ags --disable-detection-full \
+              --enable-release $LEAN_FLAGS \
+              --with-sdl-prefix=\"\$DEPS\" \
+              --with-freetype2-prefix=\"\$DEPS\" \
+              --with-mad-prefix=\"\$DEPS\" \
+              --with-ogg-prefix=\"\$DEPS\" \
+              --with-vorbis-prefix=\"\$DEPS\" \
+              --with-mpeg2-prefix=\"\$DEPS\"
+            grep -q '^ENABLE_AGS' config.mk || { echo '### ags engine 未編入(x86_64) ###'; exit 12; }
+            grep -q '^SDL_BACKEND = 1' config.mk || { echo '### SDL 未偵測到(x86_64) ###'; exit 13; }
+            for f in USE_FREETYPE2 USE_MAD USE_OGG USE_VORBIS USE_MPEG2 USE_MT32EMU; do
+              grep -q \"define \$f\" config.h || { echo \"### \$f 未開(x86_64) ###\"; exit 14; }
+            done
+            make -j\"\$(sysctl -n hw.ncpu)\" scummvm-static
+          "
+
+      - name: lipo 合併 universal scummvm-static,make bundle 組 ScummVM.app
+        working-directory: ${{ runner.temp }}/scummvm-arm64
+        run: |
+          set -euo pipefail
+          lipo -create \
+            "${{ runner.temp }}/scummvm-arm64/scummvm-static" \
+            "${{ runner.temp }}/scummvm-x86_64/scummvm-static" \
+            -output scummvm-static-universal
+          lipo -info scummvm-static-universal | grep -q "arm64"
+          lipo -info scummvm-static-universal | grep -q "x86_64"
+          make bundle
+          cp scummvm-static-universal ScummVM.app/Contents/MacOS/scummvm
+          chmod 755 ScummVM.app/Contents/MacOS/scummvm
+
+      - name: lipo 合併 universal SDL2 dylib,修正兩弧 install_name,重新 ad-hoc 簽章
+        working-directory: ${{ runner.temp }}/scummvm-arm64
+        run: |
+          set -euo pipefail
+          APP=ScummVM.app
+          BIN="$APP/Contents/MacOS/scummvm"
+          mkdir -p "$APP/Contents/Frameworks"
+          FW="$APP/Contents/Frameworks/libSDL2-2.0.0.dylib"
+          lipo -create \
+            "$RUNNER_TEMP/deps-arm64/lib/libSDL2-2.0.0.dylib" \
+            "$RUNNER_TEMP/deps-x86_64/lib/libSDL2-2.0.0.dylib" \
+            -output "$FW"
+          install_name_tool -id "@executable_path/../Frameworks/libSDL2-2.0.0.dylib" "$FW"
+          install_name_tool -change "$RUNNER_TEMP/deps-arm64/lib/libSDL2-2.0.0.dylib"   "@executable_path/../Frameworks/libSDL2-2.0.0.dylib" "$BIN" || true
+          install_name_tool -change "$RUNNER_TEMP/deps-x86_64/lib/libSDL2-2.0.0.dylib" "@executable_path/../Frameworks/libSDL2-2.0.0.dylib" "$BIN" || true
+          install_name_tool -change "@rpath/libSDL2-2.0.0.dylib" "@executable_path/../Frameworks/libSDL2-2.0.0.dylib" "$BIN" || true
+          codesign --force --sign - "$FW"
+          codesign --force --deep --sign - "$APP"
+
+          echo "=== 驗證:主程式與 Frameworks 內 SDL2 都要雙弧 ==="
+          lipo -info "$BIN" | grep -q arm64 && lipo -info "$BIN" | grep -q x86_64
+          lipo -info "$FW"  | grep -q arm64 && lipo -info "$FW"  | grep -q x86_64
+          echo "=== 驗證:無殘留 build 期絕對路徑 ==="
+          if otool -L "$BIN" | grep -E "$RUNNER_TEMP|/Users/runner"; then
+            echo "### 仍有外部/build 期依賴殘留 ###"; exit 1
+          fi
+          echo "OK"
+
+      - name: 打包 .tar.gz(保 perm,繞 APFS)
+        working-directory: ${{ runner.temp }}/scummvm-arm64
+        run: |
+          set -euo pipefail
+          OUT="$GITHUB_WORKSPACE/dist-macos"
+          mkdir -p "$OUT"
+          tar czf "$OUT/KQ2-CHT-engine-macos-universal.tar.gz" ScummVM.app
+          ls -la "$OUT"
+
+      - name: 注入中文資料(AGI/AGS 兩軌共用同一份 dist-cht/)
+        run: |
+          bash tools/package_macos_data.sh dist-macos/KQ2-CHT-engine-macos-universal.tar.gz dist-macos/out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kq2-cht-macos-universal
+          path: |
+            dist-macos/out/*

@@ -1,0 +1,7 @@
+# KQ2 繁中化 ScummVM 建置環境(agi+ags)
+# 基底沿用 kq1-build,補 AGS 引擎的硬依賴 libmad(缺它 configure 會安靜跳過 AGS)
+FROM kq1-build:latest
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libmad0-dev \
+    && rm -rf /var/lib/apt/lists/*

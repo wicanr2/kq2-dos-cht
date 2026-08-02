@@ -1,0 +1,73 @@
+Where do you think it could be?	你覺得它會在哪裡呢？
+What do you wish to do with it???	你想拿它做什麼？？？
+You already have it.	你已經拿到了。
+You need to be closer to the water if you want to swim.	你得靠近水邊一點，才能游泳。
+You are not carrying it.	你身上沒有帶著它。
+There is no reason to drop it.	沒有理由把它丟掉。
+You are already swimming.	你已經在游泳了。
+The water is very deep here. Without aid, it is impossible to swim under the water for any length of time.	這裡的水非常深。沒有輔助工具，不可能在水下游太久。
+You need to be in the water to try that.	你得先進到水裡才能嘗試那件事。
+You have better things to do than to play all day.	你該做點正事，別成天只顧著玩。
+OK.	好的。
+You're welcome!	不客氣！
+Nothing happens.	什麼事也沒發生。
+With disappointment, you see that nothing happens.	你失望地發現，什麼事也沒發生。
+You see nothing special.	你沒看見什麼特別的東西。
+There is no reason to do that.	沒有理由這麼做。
+No. That would just waste time.	不行，那只會浪費時間。
+You can try to go there.	你可以試著往那裡走。
+That would be inappropriate at this time.	現在這麼做並不恰當。
+You will have to find him yourself.	你得自己去找到他。
+You will have to find her yourself.	你得自己去找到她。
+You will have to find it yourself.	你得自己去找到它。
+There is nobody here but you!	這裡除了你沒有別人！
+You can't do that--at least not now!	你沒辦法這麼做──至少現在不行！
+Not right now!	現在不行！
+You can't do that.	你沒辦法這麼做。
+Just say what you wish to get.	直接說出你想拿的東西。
+Help     	 說明
+File	 檔案 
+Action	 動作 
+Swim           =	游泳  =
+See Object  <F4>	檢視物品       <F4>
+Inventory  <Tab>	物品欄        <Tab>
+Special	特殊
+Sound On/Off  <F2>	音效開關           <F2>
+Pause        <Esc>	暫停              <Esc>
+Speed	 速度 
+Normal 	 正常
+Slow   	慢速  
+Fast   	快速  
+You are too far away.	你離得太遠了。
+You cannot reach it from here.	你從這裡搆不到它。
+You are not close enough.	你離得不夠近。
+It is empty.	裡面是空的。
+The door is already open.	這扇門已經開著了。
+                 Help	 說明
+set.loop(%v18,_):\nBad loop #.%m25	set.loop(%v18,_):\n迴圈編號錯誤。%m25
+set.cel(%v18,_):\nBad cel #.%m25	set.cel(%v18,_):\ncel 編號錯誤。%m25
+sound(%v18):\nSound not loaded.%m25	sound(%v18):\n音效尚未載入。%m25
+Script buffer overflow.\nMaximum size = %v18%m25	指令緩衝區溢位。\n最大容量 = %v18%m25
+Bad test: %v18%m25	測試條件錯誤：%v18%m25
+Bad action: %v18%m25	動作錯誤：%v18%m25
+\nPress ESC to quit.	\n按 ESC 鍵離開。
+\nBad object number	\n物件編號錯誤
+%m27 or object not drawn.%m25	%m27 或物件尚未繪製。%m25
+\nView not 	\n視圖尚未 
+%m29loaded.%m25	%m29載入。%m25
+%m29set.%m25	%m29設定。%m25
+Picture not loaded.%m25	圖片尚未載入。%m25
+new room: 	新房間： 
+x: 	x： 
+y: 	y： 
+object number: 	物件編號： 
+var number: 	變數編號： 
+var value: 	變數數值： 
+object #: 	物件 #： 
+flag number: 	旗標編號： 
+Word not known: 	無法辨識的單字： 
+No response to input.	沒有任何回應。
+You splash around in the water for a while but seem to have forgotten how to swim. Unfortunately, you drown.	你在水裡撲騰了一會兒，卻好像忘記了怎麼游泳。很不幸，你淹死了。
+You need to be in the water in order to swim.	你得先進到水裡才能游泳。
+You are already swimming!	你已經在游泳了！
+There is nobody here but you.	這裡除了你沒有別人。

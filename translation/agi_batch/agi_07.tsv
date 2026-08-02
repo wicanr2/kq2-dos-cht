@@ -1,0 +1,130 @@
+random	random
+program.control	program.control
+player.control	player.control
+obj.status.v	obj.status.v
+quit	quit
+show.mem	show.mem
+pause	pause
+echo.line	echo.line
+cancel.line	cancel.line
+init.joy	init.joy
+toggle.monitor	toggle.monitor
+version	version
+script.size	script.size
+set.game.id	set.game.id
+log	log
+set.scan.start	set.scan.start
+reset.scan.start	reset.scan.start
+reposition.to	reposition.to
+reposition.to.v	reposition.to.v
+trace.on	trace.on
+trace.info	trace.info
+print.at	print.at
+print.at.v	print.at.v
+discard.view.v	discard.view.v
+clear.text.rect	clear.text.rect
+set.upper.left	set.upper.left
+set.menu	set.menu
+set.menu.item	set.menu.item
+submit.menu	submit.menu
+enable.item	enable.item
+disable.item	disable.item
+menu.input	menu.input
+show.obj.v	show.obj.v
+open.dialogue	open.dialogue
+close.dialogue	close.dialogue
+mul.n	mul.n
+mul.v	mul.v
+div.n	div.n
+div.v	div.v
+close.window	close.window
+equaln	equaln
+equalv	equalv
+lessn	lessn
+lessv	lessv
+greatern	greatern
+greaterv	greaterv
+isset	isset
+isset.v	isset.v
+has	has
+obj.in.room	obj.in.room
+posn	posn
+controller	controller
+have.key	have.key
+said	said
+compare.strings	compare.strings
+obj.in.box	obj.in.box
+center.posn	center.posn
+right.posn	right.posn
+(c) 1987 Sierra On-Line Inc.	(c) 1987 Sierra On-Line Inc.
+King's Quest ][ - Romancing The Throne	King's Quest ][ - Romancing The Throne
+Version 2.2	Version 2.2
+KING'S QUEST ][	KING'S QUEST ][
+Designed & Written By:	Designed & Written By:
+Game Logic:	Game Logic:
+Development System:	Development System:
+Scenery:	Scenery:
+Graphics:	Graphics:
+Roberta Williams	Roberta Williams
+Ken Williams	Ken Williams
+Sol Ackerman	Sol Ackerman
+Jeff Stephenson	Jeff Stephenson
+Chris Iden	Chris Iden
+Doug MacNeill	Doug MacNeill
+Mark Crowe	Mark Crowe
+ROMANCING THE THRONE	ROMANCING THE THRONE
+Music:	Music:
+Al Lowe	Al Lowe
+Dale Carlson	Dale Carlson
+Scott Murphy	Scott Murphy
+Robert Heitman	Robert Heitman
+Sir Graham is now King of Daventry. Under his wise rule, Daventry is prosperous. He is loved by his people.	Sir Graham is now King of Daventry. Under his wise rule, Daventry is prosperous. He is loved by his people.
+Unfortunately, there is a problem. King Graham needs a queen for companionship and to provide an heir to the throne.	Unfortunately, there is a problem. King Graham needs a queen for companionship and to provide an heir to the throne.
+He has searched high and low for the right maiden, but he remains alone.	He has searched high and low for the right maiden, but he remains alone.
+An idea comes to him! He goes to the magic mirror and looks into its depths.	An idea comes to him! He goes to the magic mirror and looks into its depths.
+He sees a vision of a quartz tower. To reach it he must pass through a magic door in the nearby land of Kolyma.	He sees a vision of a quartz tower. To reach it he must pass through a magic door in the nearby land of Kolyma.
+The scene then changes to show a beautiful girl locked within the tower! Graham now knows what to do.	The scene then changes to show a beautiful girl locked within the tower! Graham now knows what to do.
+Bravely, he sets off to find the land of Kolyma and the beautiful maiden.	Bravely, he sets off to find the land of Kolyma and the beautiful maiden.
+discard.view(%v18):%m30	discard.view(%v18):%m30
+set.view(%v18,_):%m26	set.view(%v18,_):%m26
+set.view(_,%v18):%m30	set.view(_,%v18):%m30
+set.loop(%v18,_):%m26	set.loop(%v18,_):%m26
+set.loop(%v18,_):%m31	set.loop(%v18,_):%m31
+set.cel(%v18,_):%m26	set.cel(%v18,_):%m26
+set.cel(%v18,_):%m31	set.cel(%v18,_):%m31
+erase(%v18):%m26	erase(%v18):%m26
+animate.obj(%v18):%m26	animate.obj(%v18):%m26
+stop.update(%v18):%m28	stop.update(%v18):%m28
+start.update(%v18):%m28	start.update(%v18):%m28
+draw.pic(%v18):%m32	draw.pic(%v18):%m32
+draw(%v18):%m26	draw(%v18):%m26
+draw(%v18):%m31	draw(%v18):%m31
+discard.pic(%v18):%m32	discard.pic(%v18):%m32
+get(%v18) or put(%v18):%m26	get(%v18) or put(%v18):%m26
+%m27.%m25	%m27.%m25
+var %v111: %v126	var %v111: %v126
+flag %v111 is set	flag %v111 is set
+flag %v111 is not set	flag %v111 is not set
+%m12%w1	%m12%w1
+%m12%w2	%m12%w2
+%m12%w3	%m12%w3
+drown.swim = %v95\ngenie.delay = %v88	drown.swim = %v95\ngenie.delay = %v88
+in.boat is set	in.boat is set
+on.water is set	on.water is set
+keep.cycling is set	keep.cycling is set
+ego.flying is set	ego.flying is set
+snakeInAction is set	snakeInAction is set
+hag.in.room is set	hag.in.room is set
+enchanter.in.room is set	enchanter.in.room is set
+dwarf.in.room is set	dwarf.in.room is set
+is.carpet.room is set	is.carpet.room is set
+egoFallingCliff is set	egoFallingCliff is set
+ego.falling.chasm is set	ego.falling.chasm is set
+ego.fell is set	ego.fell is set
+Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are very sorry that you did not succeed and hope you will fare better next time. Good luck.	Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are very sorry that you did not succeed and hope you will fare better next time. Good luck.
+As you are dead, I can only permit you to: Restore Game, Restart Game or Take Inventory. Sorry.	As you are dead, I can only permit you to: Restore Game, Restart Game or Take Inventory. Sorry.
+Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are pleased to see that you are doing so well and hope that your score will keep improving.	Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are pleased to see that you are doing so well and hope that your score will keep improving.
+Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are delighted by your score and hope you are enjoying the game.	Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are delighted by your score and hope you are enjoying the game.
+The water is too turbulent to swim in. You have just drowned.	The water is too turbulent to swim in. You have just drowned.
+If you have enjoyed this game, please ask your dealer about availability of:	If you have enjoyed this game, please ask your dealer about availability of:
+"King's Quest III--To heir is human, to really foul things up takes a computer".	"King's Quest III--To heir is human, to really foul things up takes a computer".

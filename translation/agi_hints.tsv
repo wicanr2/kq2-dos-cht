@@ -1,0 +1,127 @@
+# 未命中但有相似句的參考草稿：原文 <TAB> 相似句譯文 <TAB> 相似句原文 <TAB> 相似度
+I don't understand "%w1"	我聽不懂「%w1」。	I don't understand "%w1".	0.98
+The glass bottle is already open.	閘門已經是開著的了。	The gate is already open.	0.86
+The cage is covered.	閘門是關著的。	The gate is closed.	0.77
+The candle is already lit.	閘門已經是關著的了。	The gate is already closed.	0.75
+There is no way for you to light the candle.	你現在沒辦法取水。	There is no way for you to get water now.	0.82
+You are now wearing the beautiful ruby ring.	你並沒有戴著戒指。	You are not wearing the ring.	0.77
+You cannot get the %w2. At least not now!	你現在還拿不到「%w2」，至少現在不行！	You cannot get the "%w2". At least not now!	0.98
+The %w2 doesn't appeal just now.	「%w2」現在引不起你的興趣。	The "%w2" doesn't appeal just now.	0.97
+Hello.	你好。」	Hello."	0.92
+OK. %w2.	OK。「%w2」	OK. "%w2"	0.82
+You get no response from the %w2.	「%w2」沒有任何回應。	You get no response from the "%w2".	0.97
+I don't understand "%w2"	我聽不懂「%w2」。	I don't understand "%w2".	0.98
+I don't understand "%w3"	我聽不懂「%w3」。	I don't understand "%w3".	0.98
+About KQ2	關於 KQ	About KQ	0.94
+Save     <F5>	儲存進度        <F5>	Save Game <F5>	0.78
+Restore  <F7>	讀取進度        <F7>	Restore Game <F7>	0.83
+Restart  <F9>	重新開始        <F9>	Restart Game <F9>	0.83
+Quit  <Alt-Z>	離開           <Alt Z>	Quit <Alt Z>	0.92
+Joystick  <Ctrl J>	重置搖桿 <Ctrl J>	Reset Joystick <Ctrl J>	0.85
+Fastest	 較快	Faster	0.77
+King's Quest ][ was designed by Roberta Williams.	《國王密令》由Roberta Williams（Roberta Williams）設計。	King's Quest was designed by Roberta Williams.	0.97
+The mailbox is empty.	洞裡是空的。	The hole is empty.	0.77
+The mailbox is already open.	閘門已經是開著的了。	The gate is already open.	0.83
+The mailbox is already closed.	閘門已經是關著的了。	The gate is already closed.	0.84
+There is no door around here.	這附近沒有矮精靈。	There is no troll around here.	0.88
+You are too far away to see in the window.	你離得太遠，拿不到短刀。	You are too far away to get the dagger.	0.79
+You cannot take the bell.	你沒辦法拿取%s。	You cannot get the %s.	0.77
+There are not many flowers around here.	這裡沒有地穴人。	There are not any leprechauns here.	0.81
+There is a small opening at the base of one of the large boulders.	其中一顆巨石底部似乎有個小洞。	There seems to be a small hole at the base of one of the boulders.	0.82
+You can't reach it from here!	你從這裡搆不到它。	You cannot reach it from here.	0.92
+You can't see into the opening from where you are.	你從這裡看不進那個洞裡。	You can't see into the hole from here.	0.82
+Which treasure would you like to give to the mermaid?	你想把哪件珍貴的寶物送給那隻老矮精靈？	What precious treasure would you like to give to the old troll?	0.78
+You aren't carrying it.	你身上沒有帶著它。	You are not carrying it.	0.94
+You can't reach it from here.	你從這裡搆不到它。	You cannot reach it from here.	0.95
+ÿ          KING'S QUEST ]I[:	              國王密令	KING'S QUEST	0.77
+Which treasure would you like to give the ghoul?	你想給這隻老矮精靈什麼樣的寶物？	What type of treasure would you like to give the old troll?	0.79
+You don't have it.	你身上沒有它。	You do not have it.	0.92
+You are too far from the log.	你離水太遠了。	You are too far from the water.	0.87
+You cannot see into the hole from here.	你從這裡看不進那個洞裡。	You can't see into the hole from here.	0.96
+You can't. You don't have the key.	你騙不了我！你身上沒有鑰匙。	You can't fool me! You don't have a key.	0.81
+You are too far away from the door.	你離水太遠了。	You are too far from the water.	0.82
+You can't see into the cave from there.	你從這裡看不進那個洞裡。	You can't see into the hole from here.	0.91
+You can't reach the door from here.	你在這裡搆不到那扇門。	You cannot reach the door from here.	0.96
+The huge clam is already open.	閘門已經是開著的了。	The gate is already open.	0.84
+There is no need to hurt the %w2.	現在沒有必要那麼做。	There is no need for that now.	0.79
+The huge %w2 is already closed.	閘門已經是關著的了。	The gate is already closed.	0.86
+Are you joking!	你在開玩笑嗎？	Are you kidding?	0.77
+Where do you want to throw the bridle?	你想朝誰丟東西？	Who do you want to throw at?	0.79
+There is no snake here!	這裡沒有侏儒矮人。	There is no gnome here.	0.83
+You cannot see into the cave from where you are standing.	從你站的位置可以看見靈盾。	You can see a shield from where you are standing.	0.81
+You are not quite close enough to see it clearly.	你離得不夠近，看不清楚他。	You are not close enough to see him clearly.	0.90
+You'll have to move closer to the key.	你得靠近那些胡桃才行。	You'll have to get closer to the nuts.	0.84
+The drawer is already open.	閘門已經是開著的了。	The gate is already open.	0.88
+The drawer is already closed.	閘門已經是關著的了。	The gate is already closed.	0.89
+You can't reach it from where you are standing.	從你站的位置可以看見靈盾。	You can see a shield from where you are standing.	0.85
+You don't see one here.	你在這裡沒看到紙條。	You don't see a note here.	0.90
+You can't do that from where you are standing.	從你站的位置可以看見靈盾。	You can see a shield from where you are standing.	0.80
+The aging chest is already open.	閘門已經是開著的了。	The gate is already open.	0.81
+The aging chest is already closed.	閘門已經是關著的了。	The gate is already closed.	0.82
+The aging chest is already unlocked.	這扇門已經解鎖了。	The door is already unlocked.	0.77
+You don't see it here.	你在這裡沒看到紙條。	You don't see a note here.	0.88
+The lid to the coffin is already closed.	門已經關上了。	The door is already closed.	0.78
+There is only one key here.	這裡沒有小精靈。	There is no elf here.	0.71
+There is no one here but you.	這裡除了你沒有別人。	There is nobody here but you.	0.90
+You don't have it!	你身上沒有它。	You do not have it.	0.86
+You already have.	你已經拿到了。	You already have it.	0.92
+Which treasure would you like to give to the little old lady?	你想把哪件珍貴的寶物送給那隻老矮精靈？	What precious treasure would you like to give to the old troll?	0.79
+She's not here.	這裡沒有巫婆。	There's no witch here.	0.76
+There is no need for you to do that now.	現在沒有必要那麼做。	There is no need for that now.	0.86
+You have nothing to cover a birdcage with.	你沒有辦法割斷繩索。	You have nothing to cut the rope with.	0.72
+You'll have to go closer!	你得靠近一點才行。	You'll have to move closer.	0.88
+You already are.	你已經拿到了。	You already have it.	0.83
+You already have a cross.	你已經有一根胡蘿蔔了。	You already have a carrot.	0.90
+The trunk lid is already open.	閘門已經是開著的了。	The gate is already open.	0.80
+The lid of the trunk is already closed.	門已經關上了。	The door is already closed.	0.79
+You need to be a little closer to drink the water.	你得再靠近一點，才能聞到花香。	You need to be a little closer to smell the flowers.	0.84
+You can't reach the amulet from here.	你在這裡搆不到閘門。	You cannot reach the gate from here.	0.88
+You see nothing of interest from the window.	地上沒看到什麼有趣的東西。	You see nothing of interest on the ground.	0.86
+You need to get closer to the door.	你得再靠近水邊一點。	You need to get closer to the water.	0.90
+The heavy door is closed.	門已經關上了。	The door is closed.	0.86
+You have nothing with which to kill a lion.	你沒有東西可以拿來澆熄巨龍的火焰。	You have nothing with which to douse a dragon.	0.83
+You must get closer to do that.	你得靠近一點才能這麼做。	You must be closer to do that.	0.95
+You can't see out the window from here.	你從這裡看不進那個洞裡。	You can't see into the hole from here.	0.83
+            KING'S QUEST II	              國王密令	KING'S QUEST	0.89
+    F1 Displays this message.	    F1 顯示這則說明。	F1 displays this message.	0.96
+    F2 Turns the sound off and on.	    F2 切換音效開關。	F2 turns the sound off and on.	0.97
+    F3 Retypes the last line typed.	    F3 重新輸入上一行文字。	F3 retypes the last line typed.	0.97
+    F5 Saves your current game.	    F5 儲存目前的進度。	F5 saves your current game.	0.96
+    F7 Restores a saved game.	    F7 讀取已儲存的進度。	F7 restores a saved game.	0.96
+    F9 Restarts the game.	    F9 重新開始遊戲。	F9 restarts the game.	0.95
+   TAB Shows the status screen.	   TAB 顯示狀態畫面。	TAB shows the status screen.	0.96
+Ctrl-J Sets up your joystick.	Ctrl-J 設定搖桿。	Ctrl-J sets up your joystick.	0.97
+    F1 or HELP Displays this message.	    F1 或 HELP 鍵顯示這則說明。	F1 or HELP displays this message.	0.97
+Double clicking joystick button or\n right mouse button also shows status\n screen.	按下搖桿按鈕\n 或滑鼠右鍵，\n 也能開啟選單。	Clicking the joystick button or the\n right mouse button also activates\n the menus.	0.77
+new.room	新房間： 	new room:	0.82
+wander	遊蕩	Wander	0.83
+sound	 音效 	Sound	0.80
+restore.game	 讀取進度	Restore Game	0.75
+restart.game	 重新開始	Restart Game	0.75
+quit	 離開	Quit	0.75
+has	擁有：	has:	0.86
+controller	控制	controls	0.78
+KING'S QUEST ][	              國王密令	KING'S QUEST	0.89
+Graphics:	美術設計：    	Graphics by:	0.86
+%m27.%m25	%m29設定。%m25	%m29set.%m25	0.76
+flag %v111 is set	旗標 %v73 已設定	flag %v73 is set	0.85
+flag %v111 is not set	旗標 %v73 尚未設定	flag %v73 is not set	0.88
+Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are very sorry that you did not succeed and hope you will fare better next time. Good luck.	我們 Sierra 全體同仁感謝你遊玩《國王密令》。很遺憾你這次沒能成功，希望你下次能有更好的表現。祝你好運。	We, at Sierra, wish to thank you for playing King's Quest. We are very sorry that you did not succeed and hope you will fare better next time. Good luck.	0.92
+As you are dead, I can only permit you to: Restore Game, Restart Game or Take Inventory. Sorry.	由於你已無法繼續遊戲，目前只能執行：讀取進度、重新開始或查看物品欄。抱歉。	As you can no longer continue, I can only permit you to: Restore Game, Restart Game or Take Inventory. Sorry.	0.88
+Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are pleased to see that you are doing so well and hope that your score will keep improving.	我們 Sierra 全體同仁感謝你遊玩《國王密令》。很高興看見你表現得如此出色，希望你的分數能持續進步。	We, at Sierra, wish to thank you for playing King's Quest. We are pleased to see that you are doing so well and hope that your score will keep improving.	0.92
+Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are delighted by your score and hope you are enjoying the game.	我們 Sierra 全體同仁感謝你遊玩《國王密令》。你的分數令人欣喜，希望你樂在其中。	We, at Sierra, wish to thank you for playing King's Quest. We are delighted by your score and hope you are enjoying the game.	0.90
+At this point, I can only permit you to: Restore Game, Restart the Game or Take Inventory. Sorry.	由於你已無法繼續遊戲，目前只能執行：讀取進度、重新開始或查看物品欄。抱歉。	As you can no longer continue, I can only permit you to: Restore Game, Restart Game or Take Inventory. Sorry.	0.83
+There are not many flowers here.	這裡沒有地穴人。	There are not any leprechauns here.	0.84
+There are not many bushes or shrubs here.	這裡沒有地穴人。	There are not any leprechauns here.	0.68
+There is no reason to climb the rocks.	沒有理由要爬這道圍籬。	There is no reason to climb the fence.	0.89
+You have no need to carry water.	你身上沒有可以裝水的東西。	You have nothing to carry the water in.	0.79
+You are too far away from her.	你離得太遠了。	You are too far away.	0.82
+There is no one here to get it from.	這裡沒有蛋可以拿。	There is no egg here to get.	0.81
+There is nobody here to give it to.	這裡除了你沒有別人。	There is nobody here but you.	0.78
+You do not have it to give.	你身上沒有它。	You do not have it.	0.83
+It is impossible to catch a fairy.	你不可能得到一位教母。	It is impossible to acquire a fairy godmother.	0.75
+You are the only one here.	這裡只有你才是國王！	You are the only King here!	0.87
+There are not many bushes around here.	這裡沒有地穴人。	There are not any leprechauns here.	0.77
+Where do you want to throw the fish?	你想朝誰丟東西？	Who do you want to throw at?	0.81
+You don't have the fish.	你身上沒有 %s。	You do not have the %s.	0.85
+You need to be closer to the sea to cast your net.	你得再靠近水邊一點。	You need to be closer to the water to drink.	0.79

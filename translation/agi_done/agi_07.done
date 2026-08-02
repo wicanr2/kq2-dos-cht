@@ -1,0 +1,130 @@
+random	隨機
+program.control	程式控制
+player.control	玩家控制
+obj.status.v	物件狀態(v)
+quit	離開
+show.mem	顯示記憶體
+pause	暫停
+echo.line	顯示輸入列
+cancel.line	取消輸入列
+init.joy	初始化搖桿
+toggle.monitor	切換螢幕模式
+version	版本
+script.size	腳本大小
+set.game.id	設定遊戲代號
+log	紀錄
+set.scan.start	設定掃描起點
+reset.scan.start	重設掃描起點
+reposition.to	重新定位至
+reposition.to.v	重新定位至(v)
+trace.on	開啟追蹤
+trace.info	追蹤資訊
+print.at	定點顯示文字
+print.at.v	定點顯示文字(v)
+discard.view.v	捨棄視圖(v)
+clear.text.rect	清除文字區域
+set.upper.left	設定左上角
+set.menu	設定選單
+set.menu.item	設定選單項目
+submit.menu	送出選單
+enable.item	啟用項目
+disable.item	停用項目
+menu.input	選單輸入
+show.obj.v	顯示物件(v)
+open.dialogue	開啟對話框
+close.dialogue	關閉對話框
+mul.n	乘法(n)
+mul.v	乘法(v)
+div.n	除法(n)
+div.v	除法(v)
+close.window	關閉視窗
+equaln	等於(n)
+equalv	等於(v)
+lessn	小於(n)
+lessv	小於(v)
+greatern	大於(n)
+greaterv	大於(v)
+isset	已設定
+isset.v	已設定(v)
+has	擁有
+obj.in.room	物件在房間中
+posn	座標
+controller	控制器
+have.key	持有按鍵
+said	輸入指令為
+compare.strings	比較字串
+obj.in.box	物件在方框中
+center.posn	置中座標
+right.posn	靠右座標
+(c) 1987 Sierra On-Line Inc.	(c) 1987 Sierra On-Line Inc.
+King's Quest ][ - Romancing The Throne	國王密令 II ─ 情定王座
+Version 2.2	版本 2.2
+KING'S QUEST ][	              國王密令 II
+Designed & Written By:	設計與撰寫：
+Game Logic:	遊戲邏輯：
+Development System:	開發系統：
+Scenery:	背景設計：
+Graphics:	美術設計：
+Roberta Williams	Roberta Williams
+Ken Williams	Ken Williams
+Sol Ackerman	Sol Ackerman
+Jeff Stephenson	Jeff Stephenson
+Chris Iden	Chris Iden
+Doug MacNeill	Doug MacNeill
+Mark Crowe	Mark Crowe
+ROMANCING THE THRONE	情定王座
+Music:	音樂：
+Al Lowe	Al Lowe
+Dale Carlson	Dale Carlson
+Scott Murphy	Scott Murphy
+Robert Heitman	Robert Heitman
+Sir Graham is now King of Daventry. Under his wise rule, Daventry is prosperous. He is loved by his people.	格拉漢爵士如今已是戴凡確王國的國王。在他賢明的治理下，戴凡確王國國泰民安，深受人民愛戴。
+Unfortunately, there is a problem. King Graham needs a queen for companionship and to provide an heir to the throne.	然而，有一個問題困擾著他。格拉漢國王需要一位王后相伴，並為王位誕下繼承人。
+He has searched high and low for the right maiden, but he remains alone.	他四處尋覓合適的佳人，卻始終孤身一人。
+An idea comes to him! He goes to the magic mirror and looks into its depths.	突然，他靈機一動！他來到魔鏡前，凝視鏡中深處。
+He sees a vision of a quartz tower. To reach it he must pass through a magic door in the nearby land of Kolyma.	他看見水晶塔的幻象。要抵達那裡，他必須穿過鄰近科里瑪境內的一道魔法門。
+The scene then changes to show a beautiful girl locked within the tower! Graham now knows what to do.	畫面隨即一變，顯現出一位被囚禁在塔中的美麗少女！格拉漢頓時明白該怎麼做了。
+Bravely, he sets off to find the land of Kolyma and the beautiful maiden.	他鼓起勇氣，啟程尋找科里瑪之地與那位美麗的少女。
+discard.view(%v18):%m30	discard.view(%v18):%m30
+set.view(%v18,_):%m26	set.view(%v18,_):%m26
+set.view(_,%v18):%m30	set.view(_,%v18):%m30
+set.loop(%v18,_):%m26	set.loop(%v18,_):%m26
+set.loop(%v18,_):%m31	set.loop(%v18,_):%m31
+set.cel(%v18,_):%m26	set.cel(%v18,_):%m26
+set.cel(%v18,_):%m31	set.cel(%v18,_):%m31
+erase(%v18):%m26	erase(%v18):%m26
+animate.obj(%v18):%m26	animate.obj(%v18):%m26
+stop.update(%v18):%m28	stop.update(%v18):%m28
+start.update(%v18):%m28	start.update(%v18):%m28
+draw.pic(%v18):%m32	draw.pic(%v18):%m32
+draw(%v18):%m26	draw(%v18):%m26
+draw(%v18):%m31	draw(%v18):%m31
+discard.pic(%v18):%m32	discard.pic(%v18):%m32
+get(%v18) or put(%v18):%m26	get(%v18) or put(%v18):%m26
+%m27.%m25	%m27.%m25
+var %v111: %v126	變數 %v111: %v126
+flag %v111 is set	旗標 %v111 已設定
+flag %v111 is not set	旗標 %v111 尚未設定
+%m12%w1	%m12%w1
+%m12%w2	%m12%w2
+%m12%w3	%m12%w3
+drown.swim = %v95\ngenie.delay = %v88	drown.swim = %v95\ngenie.delay = %v88
+in.boat is set	「已上船」旗標已設定
+on.water is set	「身處水中」旗標已設定
+keep.cycling is set	「持續循環動畫」旗標已設定
+ego.flying is set	「主角正在飛行」旗標已設定
+snakeInAction is set	「蛇正在行動」旗標已設定
+hag.in.room is set	「哈格莎在房間中」旗標已設定
+enchanter.in.room is set	「術士在房間中」旗標已設定
+dwarf.in.room is set	「矮人在房間中」旗標已設定
+is.carpet.room is set	「魔毯房間」旗標已設定
+egoFallingCliff is set	「主角正從懸崖墜落」旗標已設定
+ego.falling.chasm is set	「主角正墜入深谷」旗標已設定
+ego.fell is set	「主角已墜落」旗標已設定
+Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are very sorry that you did not succeed and hope you will fare better next time. Good luck.	Ken and Roberta Williams 感謝你遊玩《國王密令 II》。很遺憾你這次沒能成功，希望你下次能有更好的表現。祝你好運。
+As you are dead, I can only permit you to: Restore Game, Restart Game or Take Inventory. Sorry.	既然你已經死了，我只能讓你執行：讀取進度、重新開始或查看物品欄。抱歉。
+Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are pleased to see that you are doing so well and hope that your score will keep improving.	Ken and Roberta Williams 感謝你遊玩《國王密令 II》。很高興看見你表現得如此出色，希望你的分數能持續進步。
+Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are delighted by your score and hope you are enjoying the game.	Ken and Roberta Williams 感謝你遊玩《國王密令 II》。你的分數令人欣喜，希望你樂在其中。
+The water is too turbulent to swim in. You have just drowned.	水流太過湍急，無法游泳。你剛剛溺水身亡了。
+If you have enjoyed this game, please ask your dealer about availability of:	如果你喜歡這款遊戲，歡迎向經銷商詢問下列作品是否有貨：
+"King's Quest III--To heir is human, to really foul things up takes a computer".	"King's Quest III--To heir is human, to really foul things up takes a computer".

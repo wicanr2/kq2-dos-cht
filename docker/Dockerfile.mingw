@@ -1,0 +1,81 @@
+# KQ2 繁中化 Windows x86_64 交叉編譯環境(mingw-w64)
+# 相對 kq1-mingw 的增量(KQ2 的 AGS 軌需求):
+#   - libmad:AGS 引擎硬依賴(configure.engine deps "16bit mad",缺了整個引擎被安靜跳過)
+#   - FreeType:alfont(AGS TTF 渲染)整個包在 #ifdef USE_FREETYPE2 之下——
+#     沒有它,倚天 TTF 字型載不進去,AGS 軌中文全滅。代價是 exe 內嵌 fonts-cjk.dat 變大,收。
+#   - libogg/libvorbis:speech.vox/music.vox 內容是 OGG,缺了語音音樂不出聲。
+#   - libmpeg2:AGDI 片頭是 MPEG-1 PS,缺了開場彈三個「Unsupported video」框。
+FROM kq1-mingw:latest
+
+ARG FREETYPE_VER=2.13.3
+ARG MAD_VER=0.15.1b
+ARG OGG_VER=1.3.5
+ARG VORBIS_VER=1.3.7
+ARG MPEG2_VER=0.5.1
+
+# PATH 雷(KQ1 註解):/usr/x86_64-w64-mingw32/bin 在 PATH 前面時,build-time 原生工具
+# 會抓到交叉版組譯器 → configure 判 native compiler not working。編譯期間先拿掉。
+ENV PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+# --- FreeType(交叉、靜態、可選相依全關) ---
+RUN curl -fsSL -o /tmp/freetype.tar.xz \
+      "https://downloads.sourceforge.net/project/freetype/freetype2/${FREETYPE_VER}/freetype-${FREETYPE_VER}.tar.xz" \
+ && mkdir -p /tmp/freetype && tar xf /tmp/freetype.tar.xz -C /tmp/freetype --strip-components=1 \
+ && cd /tmp/freetype \
+ && ./configure --host=x86_64-w64-mingw32 --prefix=/usr/x86_64-w64-mingw32 \
+      --enable-static --disable-shared \
+      --with-zlib=no --with-png=no --with-harfbuzz=no --with-brotli=no --with-bzip2=no \
+ && make -j"$(nproc)" && make install \
+ && cd / && rm -rf /tmp/freetype /tmp/freetype.tar.xz
+
+# --- libmad ---
+RUN curl -fsSL -o /tmp/libmad.tar.gz \
+      "https://downloads.sourceforge.net/project/mad/libmad/${MAD_VER}/libmad-${MAD_VER}.tar.gz" \
+ && mkdir -p /tmp/libmad && tar xf /tmp/libmad.tar.gz -C /tmp/libmad --strip-components=1 \
+ && cd /tmp/libmad \
+ && sed -i 's/-fforce-mem//' configure \
+ && ./configure --host=x86_64-w64-mingw32 --prefix=/usr/x86_64-w64-mingw32 \
+      --enable-static --disable-shared \
+ && make -j"$(nproc)" && make install \
+ && cd / && rm -rf /tmp/libmad /tmp/libmad.tar.gz
+
+# --- libogg + libvorbis ---
+RUN curl -fsSL -o /tmp/libogg.tar.gz \
+      "https://downloads.xiph.org/releases/ogg/libogg-${OGG_VER}.tar.gz" \
+ && mkdir -p /tmp/libogg && tar xf /tmp/libogg.tar.gz -C /tmp/libogg --strip-components=1 \
+ && cd /tmp/libogg \
+ && ./configure --host=x86_64-w64-mingw32 --prefix=/usr/x86_64-w64-mingw32 \
+      --enable-static --disable-shared \
+ && make -j"$(nproc)" && make install \
+ && cd / && rm -rf /tmp/libogg /tmp/libogg.tar.gz
+RUN curl -fsSL -o /tmp/libvorbis.tar.gz \
+      "https://downloads.xiph.org/releases/vorbis/libvorbis-${VORBIS_VER}.tar.gz" \
+ && mkdir -p /tmp/libvorbis && tar xf /tmp/libvorbis.tar.gz -C /tmp/libvorbis --strip-components=1 \
+ && cd /tmp/libvorbis \
+ && ./configure --host=x86_64-w64-mingw32 --prefix=/usr/x86_64-w64-mingw32 \
+      --enable-static --disable-shared \
+ && make -j"$(nproc)" && make install \
+ && cd / && rm -rf /tmp/libvorbis /tmp/libvorbis.tar.gz
+
+# --- libmpeg2 ---
+# sourceforge 的 libmpeg2 官方載點已 404,改抓 Debian orig tarball(同 0.5.1 內容)
+RUN curl -fsSL -o /tmp/libmpeg2.tar.gz \
+      "http://deb.debian.org/debian/pool/main/m/mpeg2dec/mpeg2dec_${MPEG2_VER}.orig.tar.gz" \
+ && mkdir -p /tmp/libmpeg2 && tar xf /tmp/libmpeg2.tar.gz -C /tmp/libmpeg2 --strip-components=1 \
+ && cd /tmp/libmpeg2 \
+ && CFLAGS="-O3 -Dstrcasecmp=_stricmp -D__CRT__NO_INLINE" \
+    ./configure --host=x86_64-w64-mingw32 --prefix=/usr/x86_64-w64-mingw32 \
+      --enable-static --disable-shared --disable-sdl \
+ && sed -i '/define ARCH_X86/d' include/config.h \
+ && make -j"$(nproc)" -C include && make -C include install \
+ && make -j"$(nproc)" -C libmpeg2 && make -C libmpeg2 install \
+ && cd / && rm -rf /tmp/libmpeg2 /tmp/libmpeg2.tar.gz
+# ↑ 只編 library 本體:libvo/ 的 video_out_dx.c 在 Win64 用已廢棄的 GWL_USERDATA 編不過,
+#   而 ScummVM 只連 -lmpeg2(configure L5950),範例輸出程式不需要。
+#   -Dstrcasecmp=_stricmp:mingw string.h 的 strcasecmp inline 會在多個 .o 各留一份
+#   全域定義,連結 scummvm.exe 時 multiple definition;改直接叫 CRT _stricmp 繞開。
+#   sed 掉 ARCH_X86:libmpeg2 的 MMX IDCT(idct_mmx.c)在 Win64 實跑 page fault
+#   (wine 實測崩在 idct_mmx→slice→decode),拿掉後走純 C 路徑,對 320×200 片頭綽綽有餘。
+
+ENV PATH="/usr/x86_64-w64-mingw32/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+WORKDIR /src

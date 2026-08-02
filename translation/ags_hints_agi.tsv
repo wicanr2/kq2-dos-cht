@@ -1,0 +1,73 @@
+# 未命中但有相似句的參考草稿：原文 <TAB> 相似句譯文 <TAB> 相似句原文 <TAB> 相似度
+You take the basket.	你拿起了鳥籠。	You take the cage.	0.84
+You have run into an evil enchanter! Get out of here fast, before he turns you into something.	你遇上了一名邪惡的巫師！快點離開，免得被他變成別的東西！	You have run into an evil enchanter! Get out of there fast, before he turns you into something!	0.98
+You're not close enough.	你離得不夠近。	You are not close enough.	0.94
+&264 I beg your pardon?	你說什麼！？	I beg your pardon!?	0.86
+You can't reach them.	你從這裡搆不到它。	You can't reach it from here.	0.80
+That would be the wrong move!	這麼做可就大錯特錯了！	That would be a wrong move!	0.93
+You can't reach the beam from here.	你在這裡搆不到那個護身符。	You can't reach the amulet from here.	0.92
+The heavy wooden door is closed.	這扇沉重的門是關著的。	The heavy door is closed.	0.88
+ARE YOU OUT OF YOUR GOURD? I thought you wanted to win this game! Don't ever try something like that again!	你腦子壞掉了嗎？？？？我還以為你想要贏得這場遊戲！絕對不要再做這種事了！	ARE YOU OUT OF YOUR GOURD???? I thought you wanted to win this game! Don't ever try something like that again!	0.99
+You rap on the treehouse door and wait a moment, but get no response.	你敲了敲樹屋的門，等了一會兒，但沒有任何回應。	You rap on the treehouse door, wait a moment, but get no response.	0.96
+You have come upon a quick little dwarf! Dwarves have a bad reputation for stealing treasure. Be careful!	你遇上了一個動作敏捷的矮人！矮人向來以偷竊財寶惡名昭彰。	You have come upon a quick little dwarf! Dwarves have a bad reputation for stealing treasure.	0.94
+The calm water of the clear, blue ocean looks inviting.	清澈湛藍的海水平靜無波，看起來很誘人。	The calm water of the clear blue ocean looks inviting.	0.99
+It would be fun to climb the trees for a while, but you have better things to do.	爬爬樹雖然有趣，但你確實還有更重要的事要做。	It would be fun to climb trees for a while, but you really have better things to do.	0.93
+&141 I beg your pardon?	你說什麼！？	I beg your pardon!?	0.86
+There is a sizable hole in one of the trees.	其中一棵松樹上有個頗大的樹洞。	There is a sizable hole in one of the pine trees.	0.95
+There are nothing but green coconuts in the palm tree, and the tree is too slippery to climb.	棕櫚樹上只有青澀的椰子，而且樹幹太滑，爬不上去。	There are nothing but green coconuts in the palm trees and the trees are too slippery to climb.	0.96
+You cannot reach those trees from here.	你從這裡搆不到它。	You cannot reach it from here.	0.84
+The shrouded ghoul looks very frightening. His hands are little more than claws, and his face is nearly completely hidden inside the hood of the shroud. He is standing in a small boat.	這具裹屍鬼看起來十分駭人，雙手幾乎只剩利爪，臉孔完全隱藏在裹屍布的頭巾之下。他站在一艘小船上。	The shrouded ghoul looks very frightening. His hands are little more than claws, and his face is completely hidden inside the hood of the shroud. He is standing in a small boat.	0.98
+This window doesn't open.	這扇窗打不開。	The window does not open.	0.88
+The wooden door is closed.	這扇沉重的門是關著的。	The heavy door is closed.	0.82
+The door of the little cottage is kept closed.	這棟小屋的門是關著的。	The door of the little cottage is closed.	0.94
+You don't need the rope.	你在這裡沒看到它。	You don't see it here.	0.83
+There are nothing but green coconuts in the palm trees, and the trees are too slippery to climb.	棕櫚樹上只有青澀的椰子，而且樹幹太滑，爬不上去。	There are nothing but green coconuts in the palm trees and the trees are too slippery to climb.	0.99
+The tin box is empty.	信箱是空的。	The mailbox is empty.	0.86
+You can't fool that!	你沒辦法這麼做。	You can't do that.	0.84
+You cannot do that here.	你沒辦法這麼做。	You can't do that.	0.81
+The colour of the brooch clashes with your outfit. Better leave it off.	這枚胸針的顏色跟你的衣服不搭，還是別戴的好。	The color of the brooch clashes with your outfit. Better leave it off.	0.99
+The monk is dressed in a simple ankle-length robe. A belt of thick leather is tied around his ample waist. He wears worn sandals.	這位修士穿著一件及踝的素色長袍，腰間繫著一條細皮帶，腳上踩著一雙磨損的涼鞋。	The monk is dressed in a simple ankle-length robe. A belt of thin leather is tied around his ample waist. He walks on worn sandals.	0.96
+You can't reach the fish from here.	你在這裡搆不到那扇門。	You can't reach the door from here.	0.89
+She is even more lovely than she appeared in the mirror. Her long auburn hair graces down her shoulders and back. She has the bluest eyes you've ever seen and soft creamy skin.	她比在魔鏡中所見更加動人。她那頭赤褐色的長髮，如波浪般柔順地垂落在背後。她有著你見過最湛藍的雙眼，以及柔嫩白皙的肌膚。	She is even more lovely than she appeared in the mirror. Her long auburn hair tumbles in luscious waves down her back. She has the bluest eyes you've ever seen and soft creamy skin.	0.89
+&141 I beg your pardon?   	你說什麼！？	I beg your pardon!?	0.86
+&264 I beg your pardon? 	你說什麼！？	I beg your pardon!?	0.86
+When you speak to the ghosts, they utter a mournful wail.	你對幽靈說話時，牠們發出了哀戚的悲鳴。	When you speak to the ghosts they utter a mournful wail.	0.99
+Don't you know that ghosts are already dead?	你難道不知道幽靈早就死了嗎？	Don't you know that spooks are already dead?	0.91
+It seems you have entered the underground home of the thieving little dwarf. It is cozy, with a fire crackling in the hearth. A pot of chicken soup bubbles above the fire giving a delicious aroma to the room. There is a trunk tucked away in the corner.	你似乎進入了那個小矮人的地下住所。屋內十分溫馨，壁爐裡的柴火劈啪作響。爐火上滾著一鍋雞湯，散發出誘人的香氣。角落裡擺著一只被藏起來的箱子。	It seems you have entered the underground home of the little dwarf. It is cozy, with a fire crackling in the hearth. A pot of chicken soup bubbling above the fire gives a delicious aroma to the room. There is a trunk tucked away in the corner.	0.96
+It seems you have entered the underground home of the thieving little dwarf. It is cozy, with a fire crackling in the hearth. There is a trunk tucked away in the corner.	你似乎進入了那個小矮人的地下住所。屋內十分溫馨，壁爐裡的柴火劈啪作響。角落裡擺著一只被藏起來的箱子。	It seems you have entered the underground home of the little dwarf. It is cozy, with a fire crackling in the hearth. There is a trunk tucked away in the corner.	0.97
+The door is open.	這扇門已經開著了。	The door is already open.	0.81
+The little old lady is tiny, with twinkling blue eyes. Her white hair is done up in a neat bun on top of her head.	這位老婦人身材嬌小，一雙藍眼睛閃閃發亮。她的白髮在頭頂梳成整齊的髮髻，坐在一張老搖椅上。	The little old lady is tiny, with twinkling blue eyes. Her white hair is done up in a neat bun on top of her head. She is sitting in an old rocking chair.	0.85
+You get no response from the lamp.	「%w2」沒有任何回應。	You get no response from the %w2.	0.90
+You get no response from the statue.	「%w2」沒有任何回應。	You get no response from the %w2.	0.87
+You need to get closer to the trapdoor.	你得靠近那扇門才行。	You need to get closer to the door.	0.95
+There's no reason to do that anymore.	沒有理由這麼做。	There is no reason to do that.	0.84
+You already have a candle.	你已經有一個十字架了。	You already have a cross.	0.82
+You cast the net into the tranquil sea. Upon retrieving it, you see that you have caught a large golden fish! It falls from the net and flops helplessly on the beach.	你把漁網撒進洶湧的大海，收網時，你發現網住了一條巨大的金魚！牠從網中滑落，無助地在沙灘上拍打掙扎。	You cast the fishing net into the wild sea. Upon retrieving it, you see you have caught a large golden fish! It falls from the net and flops helplessly on the beach.	0.94
+You grab the flopping fish. Its mouth is wide open and its gills are extended. With great difficulty, you hold the fish as it twists and turns in your hands.	你抓住那條拍動的魚，牠張大了嘴，鰓也張得老開，在你手中不斷扭動翻騰，你費了好大力氣才抓穩牠。	You grab the flopping fish. Its mouth is wide open and its gills are extended. With difficulty, you hold the fish as it twists and turns in your hands.	0.98
+The small island offshore has only a few bushes and palm trees growing on it.	外海的這座小島上只長著幾叢灌木和一棵大樹。	The small island offshore has only a few bushes and one large tree growing on it.	0.92
+You cannot reach the island from here.	你從這裡搆不到它。	You cannot reach it from here.	0.85
+The tower is built of creamy, opaque quartz blocks. You see a large window near the top.	這座塔是用乳白色、不透明的水晶石塊建成的。你看見頂端附近有一扇小窗。	The tower was built of creamy, opaque quartz blocks. You see a tiny window near the top.	0.93
+You need to get closer to the water.	你得靠近那扇門才行。	You need to get closer to the door.	0.90
+You can't reach the coconuts from down here.	你在這裡搆不到那扇門。	You can't reach the door from here.	0.84
+ROMANCING THE STONES	情定王座	ROMANCING THE THRONE	0.90
+The rocks here are too dangerous to climb.	海邊的岩石太危險，不能攀爬。	The rocks along the ocean are too dangerous to climb.	0.86
+There's no reason for you to do that.	沒有理由這麼做。	There is no reason to do that.	0.84
+You can't reach the net from here.	你在這裡搆不到那個護身符。	You can't reach the amulet from here.	0.93
+This is the ugliest old lady you have ever seen. She's toothless, with warts all over her face, and has matted gray hair. She clasps her stick with claw-like hands.	這是你見過最醜陋的老婦人。她滿口無牙，臉上長滿疣子，一頭灰髮糾結成團。她用一雙如爪子般的手，拿著木棍攪拌藥湯。	This is the ugliest old lady you have ever seen. She's toothless, with warts all over her face, and she has matted gray hair. She stirs her brew with a stick held by clawlike hands.	0.90
+You don't need it.	你沒有這個東西。	You don't have it.	0.83
+These brambles are too thick for even your sword to cut through!	這些荊棘太過濃密，劍根本砍不穿！	The brambles are too thick for the sword to cut through!	0.90
+The door is already unlocked.	這扇門已經開著了。	The door is already open.	0.81
+You peer into the ornate coffin. Finding it unoccupied, you see that the interior is lined with shiny red satin.	你顫抖著窺視這具華麗的棺材，裡頭空無一人，只見內壁鋪著閃亮的紅色緞布。	Trembling with fear, you peer into the ornate coffin. Finding it unoccupied, you see the interior is lined with shiny red satin.	0.88
+The count is tall and elegantly dressed with a black cloak around him. His face and hands are chalk white, and his lips are blood red.	德古拉伯爵身材高大，衣著優雅，身披一件黑色斗篷。他的臉和雙手蒼白如粉筆，嘴唇則是血一般的紅。	Count Dracula is tall and elegantly dressed with a black cloak wrapped around him. His face and hands are chalk white. His lips are blood red.	0.89
+Your candle is already lit.	蠟燭已經點燃了。	The candle is already lit.	0.87
+You need to swim closer to the net.	你得靠近那扇門才行。	You need to get closer to the door.	0.80
+Your candle is already lit	蠟燭已經點燃了。	The candle is already lit.	0.85
+You hold your candle up to the candelabra flame. It catches! Your candle is now lit.	你把蠟燭湊近熊熊燃燒的火把，蠟燭應聲點燃了！	You hold your candle up to the blazing torch. It catches! Your candle is now lit.	0.86
+This is the home of Possum's grandma. It is comfortably furnished. Frilly curtains cover the windows. Flowers are in vases. The elderly woman is lying on a wooden bed in a cloud of pillows and coverlets.	這是老奶奶的家，布置得舒適溫馨。窗上掛著荷葉邊窗簾，花瓶裡插著鮮花。老奶奶躺在一張黃銅床上，被層層枕頭與被褥包圍著。	This is the home of Grandma. It is comfortably furnished. Frilly curtains cover the windows. Flowers are in vases. Grandma is lying on a brass bed in a cloud of pillows and coverlets.	0.90
+Grandma looks pale and weak. She must be ailing. She is dressed in a warm flannel nightgown. White curls peek out from her flannel nightcap.	老奶奶看起來臉色蒼白、虛弱無力，想必是生病了。她穿著一件保暖的法蘭絨睡袍，白色的鬈髮從法蘭絨睡帽下露了出來。	Grandma looks pale and weak. She must be ailing. She is dressed in a warm flannel nightgown. White curls peek out from under a flannel nightcap.	0.98
+This is the ugliest old lady you have ever seen. She has warts all over her face and matted gray hair. She clasps her stick with claw-like hands.	這是你見過最醜陋的老婦人。她滿口無牙，臉上長滿疣子，一頭灰髮糾結成團。她用一雙如爪子般的手，拿著木棍攪拌藥湯。	This is the ugliest old lady you have ever seen. She's toothless, with warts all over her face, and she has matted gray hair. She stirs her brew with a stick held by clawlike hands.	0.83
+clam shell	貝殼	Clamshell	0.84
+caged nightingale	籠中夜鶯	Caged Nightingale	0.88
+empty bottle	空瓶子	Empty Bottle	0.83
+sugar cube	方糖	Sugar Cube	0.80
+silver key	銀鑰匙	Silver Key	0.80

@@ -1,0 +1,51 @@
+# 未命中但有相似句的參考草稿：原文 <TAB> 相似句譯文 <TAB> 相似句原文 <TAB> 相似度
+Many trees shade your way as you journey through Kolyma.	你行經科里瑪的土地，一路上林蔭夾道。	Many trees shade your way as you journey through the land of Kolyma.	0.90
+It would be fun to climb the trees for a while, but you have other things to do.	爬爬樹雖然有趣，但你確實還有更重要的事要做。	It would be fun to climb trees for a while, but you really have better things to do.	0.90
+There is a large rock in the ocean a short way from the shore. Small waves lap at the edges.	離岸不遠的海面上有一塊大岩石，細浪輕拍著它的邊緣。	There is a large rock in the ocean a short way from shore. Small waves lap at the edges.	0.98
+The deep gorge has a bridge spanning it. Oh my! It's a long way down, isn't it?	深谷上有一座橋橫跨其間。天哪！這下面可真深啊！	The deep gorge has a bridge spanning it. Oh, my! It's a long way down, isn't it!	0.98
+The bridge spanning the chasm looks unstable and tottery. Are you entertaining thoughts about crossing it?	橫跨深谷的橋看起來搖搖欲墜、極不穩固。你真的打算走過去嗎？	The bridge spanning the chasm seems to be unstable and tottery. Are you entertaining thoughts of crossing it?	0.91
+The rocks along the ocean are too dangerous to explore.	海邊的岩石太危險，不能攀爬。	The rocks along the ocean are too dangerous to climb.	0.91
+The church door is made of very thick wood held together by iron bars.	修道院的門由厚重的木頭製成，以鐵條加固。	The monastery door is made of very thick wood held together by iron bars.	0.91
+You can see inside when you look in the window. It is hard to notice details, though.	你從窗戶往裡看，可以看見屋內，不過很難看清細節。	You can see inside when you look in the window. It is hard to see details, though.	0.96
+The leaning palm tree sways in the breeze.	傾斜的棕櫚樹隨著海風搖曳。	The leaning palm trees sway in the ocean breeze.	0.91
+There are nothing but green coconuts in the palm tree, and it's too slippery to climb.	棕櫚樹上只有青澀的椰子，而且樹幹太滑，爬不上去。	There are nothing but green coconuts in the palm trees and the trees are too slippery to climb.	0.92
+You can't reach them from here.	你從這裡搆不到它。	You can't reach it from here.	0.93
+A carpet of green grass rolls up to the beach. It feels spongy beneath your feet.	一片綠草如茵，一路延伸到水邊，踩上去腳下軟綿綿的。	A carpet of green grass rolls up to the water's edge. It feels spongy beneath your feet.	0.91
+You cannot reach the distant isle from here.	你在這裡搆不到那個護身符。	You can't reach the amulet from here.	0.81
+You wouldn't want any of the brew.	你可不會想喝哈格莎的藥湯。	You wouldn't want any of Hagatha's brew.	0.89
+Yuck! Don't do that!	噁！！！別這麼做！	Yuck!!! Don't do that!	0.95
+This lake is foul and stinking! It may be tainted by poison. All vegetation looks dead around it, except for a few reeds.	這座湖又臭又髒！恐怕有毒，周圍的植物看起來全都枯死了。	This lake is foul and stinking! It may be poisoned. All vegetation looks dead around it.	0.82
+There is a beautiful, ornate coffin to one side of this eerie room. Dust is everywhere, cobwebs fill the corners, and a sickly odor permeates the air.	這間陰森的房間一側，擺著一具華麗精美的棺材。塵埃遍布，牆角結滿蜘蛛網，空氣中瀰漫著令人作嘔的氣味。	There is a beautiful, ornate coffin to one side of this dreadful room. Dust is everywhere, cobwebs fill the corners, and a sickly odor permeates the air.	0.96
+A red satin pillow lies at one end of the coffin.	一端擺著一個紅緞枕頭。	A red satin pillow lies at one end.	0.83
+This is no time for pillow talk.	現在不是閒聊的時候！	This is no time for small talk!	0.86
+The rat moves too quickly for you to ever catch it.	老鼠動作太快，你根本抓不到牠。	The rat moves too quickly for you ever to catch it.	0.94
+The stairway beyond appears to lead down into the dark depths of the castle.	這道階梯似乎通往城堡幽暗的深處。	The stairway appears to lead down into the dark depths of the castle.	0.95
+Torches lend the only warmth to this dreary castle.	火把是這座陰森城堡裡僅有的一絲溫暖。	The torches lend the only warmth to this dreary castle.	0.96
+The stairs spiral steeply downward.	木製階梯陡峭地向下盤旋而去。	The wooden steps spiral steeply downward.	0.84
+It's not Lumiere.	它不在那裡。	It's not there.	0.81
+You get no response from the bookcase.	「%w2」沒有任何回應。	You get no response from the %w2.	0.85
+You can't touch that.	你沒辦法這麼做。	You can't do that.	0.87
+Don't get too close to the cliff. You just might fall down!	別太靠近那道深谷，你可能會掉下去！	Don't get too close to the chasm. You just might fall in!	0.90
+There are a few pine and fir trees on this mountaintop.	這座山頂上有幾株松樹和冷杉。	There are a few pine and fir trees on this mountain top.	0.99
+There are a few pine and fir trees growing on the mountaintop.	這座山頂上有幾株松樹和冷杉。	There are a few pine and fir trees on this mountain top.	0.90
+There are a few pine and fir trees growing on this mountaintop.	這座山頂上有幾株松樹和冷杉。	There are a few pine and fir trees on this mountain top.	0.92
+It would be fun to climb the trees for a while, but don't you have something better to do?	停下來爬爬樹是挺有趣的，但你不是還有更重要的事要做嗎？	It would be fun to stop and climb trees for a while, but don't you have something better to do?	0.93
+You can see the beach when you look out the window.	從窗戶望出去，你能看見一片樹林。	You can see the woods when you look out the window.	0.90
+The iron cauldron is bubbling with a nasty-smelling brew. A hot fire burns underneath.	鐵鍋裡的藥湯咕嘟冒泡，散發出難聞的氣味，下方燃著熊熊烈火。	The iron cauldron is bubbling with a nasty smelling brew. A hot fire burns underneath.	0.99
+Through the open door you see the forest in which this tree grows.	透過敞開的門，你看見這棵樹所生長的林地。	Through the open door you see the woodland in which this tree grows.	0.91
+When you look up, you see the top of the ladder in an underground tunnel.	你往下看，看見梯子的底部通向一條地下通道。	When you look down, you see the bottom of the ladder in an underground tunnel.	0.93
+You grab the handle of the bubbling pot of chicken soup. You take it with you.	你抓住那鍋滾燙雞湯的木製把手，把整鍋湯帶走了。	You grab the wooden handle of the bubbling pot of chicken soup. You take the pot with you.	0.92
+Those hats wouldn't fit you, fortunately.	那些帽子你戴不下。	Those hats wouldn't fit you.	0.81
+The fire crackles merrily in the fireplace.	壁爐裡的柴火歡快地劈啪作響。	The fire is crackling merrily in the fireplace.	0.91
+OUCH! This fire is HOT! You're going to burn yourself.	哎唷！！！！這火好燙！你會把自己燙傷的。	OUCH!!!! This fire is HOT! You're going to burn yourself.	0.97
+As you glance around the antique shop, your eye falls on an old oil lamp. There is something about it that appeals to you.	你環顧骨董店，目光落在一盞舊油燈上，總覺得它有股說不出的吸引力。	You glance around the antique shop, and your eye falls on an old oil lamp. There is something about it that appeals to you.	0.96
+You can't just take the lamp. You have to buy it or trade for it.	你不能就這樣拿走油燈，得付錢買下它才行。	You can't just take the lamp. You have to buy it.	0.86
+The sand on the sparkling beach is a deep blue. The blazing light from the topaz sky dances across it. Cliffs tower above the beach.	這片閃閃發亮的沙灘上，沙子呈現深藍色。粉紅天空灑下的燦爛陽光，在沙灘上跳躍閃爍，懸崖聳立在沙灘上方。	The sand on the sparkling beach is a deep blue. The bright sunlight, from a gorgeous pink sky, dances across it. Cliffs tower above the beach.	0.88
+You plunge your sword into the writhing fish, instantly killing it.	你把劍刺入那條扭動的魚，牠當場斃命！	You plunge your sword into the writhing fish, instantly killing it!	0.99
+Oh dear. The beautiful golden fish has died. What a pity.	唉，這條美麗的金魚死了，真是可惜。	Oh, dear, the beautiful golden fish has died. What a pity.	0.96
+gasping fish	喘息的魚	Gasping Fish	0.83
+The trees on this small island are tall, with spreading branches and huge, fan-like leaves.	這座小島上的樹木高大挺拔，枝椏開展，還長著扇子般的巨大葉片。	The trees on this small island are tall, with spreading branches and huge fanlike leaves.	0.99
+The trees are too difficult to climb because of their odd shapes and sizes.	這些樹木太過巨大，難以攀爬。	The trees are too difficult to climb because of their enormous size.	0.87
+Through the window you see the strange island surrounded by the colorful sea.	你看見這座奇特的小島，被絢麗的海水環繞著。	You see the strange island surrounded by the colorful sea.	0.84
+KINGS QUEST II	            國王密令 II	KING'S QUEST II	0.97
+new room	新房間： 	new room:	0.94
