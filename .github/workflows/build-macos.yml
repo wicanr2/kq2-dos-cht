@@ -97,8 +97,9 @@ jobs:
 
             W="$RUNNER_TEMP/mad-$A"; rm -rf "$W"; mkdir -p "$W"
             tar xf "$RUNNER_TEMP/libmad.tar.gz" -C "$W" --strip-components=1
+            # libmad 2004 年的 configure 會塞 clang 不認識的舊 GCC 最佳化旗標,整組拿掉(留 -O)
             (cd "$W" && cp "$RUNNER_TEMP/config.guess" "$RUNNER_TEMP/config.sub" . \
-             && sed -i '' 's/-fforce-mem//' configure \
+             && sed -i '' -E 's/-f(force-mem|force-addr|thread-jumps|cse-follow-jumps|cse-skip-blocks|regmove|expensive-optimizations|schedule-insns2|strength-reduce)//g' configure \
              && ./configure --prefix="$PREFIX" --enable-static --disable-shared \
              && make -j"$(sysctl -n hw.ncpu)" && make install)
 
