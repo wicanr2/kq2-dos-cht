@@ -113,7 +113,10 @@ jobs:
 
             W="$RUNNER_TEMP/vorbis-$A"; rm -rf "$W"; mkdir -p "$W"
             tar xf "$RUNNER_TEMP/libvorbis.tar.gz" -C "$W" --strip-components=1
-            (cd "$W" && ./configure --prefix="$PREFIX" --enable-static --disable-shared \
+            # vorbis configure 對 Darwin 塞 -force_cpusubtype_ALL(新版 ld 已移除該選項,
+            # 測試程式連結會炸),sed 掉
+            (cd "$W" && sed -i '' 's/-force_cpusubtype_ALL//g' configure \
+             && ./configure --prefix="$PREFIX" --enable-static --disable-shared \
                --with-ogg="$PREFIX" && make -j"$(sysctl -n hw.ncpu)" && make install)
 
             W="$RUNNER_TEMP/mpeg2-$A"; rm -rf "$W"; mkdir -p "$W"
