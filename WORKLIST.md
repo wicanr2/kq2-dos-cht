@@ -75,11 +75,23 @@
    `engines/ags/lib/allegro/config.h` 等 12 個原始檔與 `engines/ags/engine/platform/scummvm/`
    整目錄 → comm 比對 scummvm-src 逐一補回。
 
-## 待辦(依 CLAUDE.md ⑥⑦⑨)
+## 已完成(repo + macOS CI + Release,2026-08-03)
 
-- [ ] AGS 全量部署後混雜態+crawl 靜態核對(長字串斷行實機截圖)
-- [ ] 兩軌 playtest(玩家路徑,rulebook 65)
-- [ ] README(⑦-R 引言:魔鏡照出水晶塔中的瓦拉妮絲;譯名考古:查無第三波 KQ2,
-  沿用 KQ1 手冊體系;zh 維基「國王密令II」是 King's Field 撞名,值得一提)
-- [ ] 推廣影片(三格對照:AGI 1985/AGS 重製/繁中+語音;配樂原版側錄)
-- [ ] 打包(⑥ 雙軌×三平台×patch/full;對外 Release 前先取得使用者確認)
+- [x] GitHub repo `wicanr2/kq2-dos-cht` 建立、patch-only commit(commit 前掃禁品、
+  三份 patch 與引擎樹 byte 級比對一致)
+- [x] macOS CI 七輪迭代通關(全是「2004–2008 configure vs 2026 Xcode」雷,依序:
+  libmad 舊 GCC 旗標 clang 不認 → vorbis 找不到自編 ogg(PKG_CONFIG_PATH)→
+  vorbis `-force_cpusubtype_ALL` 舊 ld 旗標 → libmpeg2 `arm*)` 誤配 arm64 組語
+  (加速全關走純 C,與 Win64 同決策)→ ports.mk STATICLIBPATH 寫死 homebrew
+  (+libbz2.a stub)→ runner 自帶 arm64-only homebrew freetype 蓋掉 x86_64 連結測試
+  (brew uninstall)。產出 universal 雙弧 .app,patch 驗收全過。
+- [x] **Release v1.0 上線**:https://github.com/wicanr2/kq2-dos-cht/releases/tag/v1.0
+  (win64 zip / Linux AppImage / macOS tar.gz+dmg 四 patch 包 + 推廣片)
+- [x] dist-all/ 三平台 full 齊(win64 210M / Linux 151M / macOS 217M,均含兩軌遊戲+
+  語音音樂包+片頭影片+MT-32 ROM)+ ENGINE.txt 指紋(macOS 取自 CI artifact 實體)
+
+## 待辦(收尾餘項)
+
+- [ ] AGS 長字串斷行混雜態靜態核對(deploy 後未跑完整 crawl 比對;實機抽查已過)
+- [ ] 兩軌完整 playtest(玩家路徑走到通關;現況:AGI 開場/物品/選單、AGS 片頭/選單/
+  開場對話實機驗證過)
