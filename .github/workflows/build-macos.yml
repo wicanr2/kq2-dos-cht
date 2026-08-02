@@ -121,7 +121,12 @@ jobs:
 
             W="$RUNNER_TEMP/mpeg2-$A"; rm -rf "$W"; mkdir -p "$W"
             tar xf "$RUNNER_TEMP/libmpeg2.tar.gz" -C "$W" --strip-components=1
+            # 架構加速一律關掉走純 C:arm*) 會把 arm64 誤配 32-bit ARM 組語(編不過);
+            # x86 MMX 同版碼在 Win64 已實測 page fault(見 docker/Dockerfile.mingw)。
+            # 老片頭 320×200 純 C 綽綽有餘。
             (cd "$W" && cp "$RUNNER_TEMP/config.guess" "$RUNNER_TEMP/config.sub" . \
+             && sed -i '' -e 's/    arm\*)/    disabled-arm*)/' \
+                          -e 's/    i?86-\* | k?-\* | x86_64-\* | amd64-\*)/    disabled-x86*)/' configure \
              && ./configure --prefix="$PREFIX" --enable-static --disable-shared --disable-sdl \
              && make -j"$(sysctl -n hw.ncpu)" -C include && make -C include install \
              && make -j"$(sysctl -n hw.ncpu)" -C libmpeg2 && make -C libmpeg2 install)
