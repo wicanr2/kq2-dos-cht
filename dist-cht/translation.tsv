@@ -102,7 +102,7 @@ Normal 	 ¥¿±`
 Slow   	ºC³t  
 Fast   	§Ö³t  
 Fastest	³Ì§Ö
-King's Quest ][ was designed by Roberta Williams.	¡m°ê¤ý±K¥O II¡n¥Ñ Roberta Williams ³]­p¡C
+King's Quest ][ was designed by Roberta Williams.	¡m°ê¤ý±K¨Ï II¡n¥Ñ Roberta Williams ³]­p¡C
 You should do nothing with the fence!	§A¤£¸Ó¹ï³o¹D³òÆX°µ¥ô¦ó¨Æ¡I
 You see a low white fence.	§A¬Ý¨ì¤@¹D§C¸Gªº¥Õ¦â³òÆX¡C
 The cozy cottage is located in a thick wood. A patio shades the front entrance and flowers adorn a window box.	³o´É·ÅÄÉªº¤p«Î®y¸¨¦b­Z±Kªº¾ðªL¸Ì¡Cªù´Y¬°¤J¤f¾B½®¡Aµ¡¥x¤Wªºªá¦·ÂIºóµÛ¤p«Î¡C
@@ -234,7 +234,7 @@ You are in a grove of giant trees. A sign appears to be attached to the back of 
 ÿ   engineer aboard the space lab,	    ªA°È©ó¤ÓªÅ¹êÅç«Çªº²M¼ä
 ÿ  Arcada. Save Xenon from those bad	   ¤uµ{®v¡Aªü¥d¹F¸¹¡C±q¨º¨Ç
 ÿ  boys of the universe, the Sariens!	   ¦t©z´c´Ò¤â¤¤¬@±ÏÁÉ»ú¬P¡A
-ÿ          KING'S QUEST ]I[:	           °ê¤ý±K¥O ]I[¡G
+ÿ          KING'S QUEST ]I[:	           °ê¤ý±K¨Ï ]I[¡G
 ÿ          To Heir Is Human	           Ä~©ÓªÌªº¦ÒÅç
 ÿ  You are Gwydion, young slave to	   §A¬O®æ«Â­}®¦¡A¦~»´ªº¥£Áõ¡A
 ÿ the evil wizard Mannanan. Discover	  ¨Í©^¨¸´c§Å®v°Ò¯Ç«n¡C§A±N
@@ -672,7 +672,7 @@ Narrow steps spiral up the white quartz tower. The entrance to the tower is at t
 From where you are standing, you can only see the gorgeous pink sky through the window.	±q§A¯¸ªº¦ì¸m¡A¥u¯à³z¹Lµ¡¤f¬Ý¨£µºÄRªº¯»¬õ¦â¤ÑªÅ¡C
 You can't see out the window from here.	§A¦b³o¸Ì¬Ý¤£¨ìµ¡¥~ªº´º¦â¡C
 You land on the hard floor of the tower and are instantly killed.	§AºL¸¨¦b°íµwªº¶ð¤º¦a­±¤W¡A·í³õ³à©R¡C
-            KING'S QUEST II	            °ê¤ý±K¥O II
+            KING'S QUEST II	            °ê¤ý±K¨Ï II
                  Help	 »¡©ú
     F1 Displays this message.	    F1 Åã¥Ü³o«h»¡©ú¡C
     F2 Turns the sound off and on.	    F2 ¤Á´«­µ®Ä¶}Ãö¡C
@@ -877,9 +877,9 @@ compare.strings	¤ñ¸û¦r¦ê
 obj.in.box	ª«¥ó¦b¤è®Ø¤¤
 center.posn	¸m¤¤®y¼Ð
 right.posn	¾a¥k®y¼Ð
-King's Quest ][ - Romancing The Throne	       °ê¤ý±K¥O II ¢w ±¡©w¤ý®y
+King's Quest ][ - Romancing The Throne	       °ê¤ý±K¨Ï II ¢w ±¡©w¤ý®y
 Version 2.2	ª©¥» 2.2
-KING'S QUEST ][	              °ê¤ý±K¥O II
+KING'S QUEST ][	              °ê¤ý±K¨Ï II
 Designed & Written By:	³]­p»P¼¶¼g¡G
 Game Logic:	¹CÀ¸ÅÞ¿è¡G
 Development System:	¶}µo¨t²Î¡G
@@ -932,19 +932,19 @@ is.carpet.room is set	¡uÅ]´à©Ð¶¡¡vºX¼Ð¤w³]©w
 egoFallingCliff is set	¡u¥D¨¤¥¿±qÄa±V¼Y¸¨¡vºX¼Ð¤w³]©w
 ego.falling.chasm is set	¡u¥D¨¤¥¿¼Y¤J²`¨¦¡vºX¼Ð¤w³]©w
 ego.fell is set	¡u¥D¨¤¤w¼Y¸¨¡vºX¼Ð¤w³]©w
-Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are very sorry that you did not succeed and hope you will fare better next time. Good luck.	Ken and Roberta Williams ·PÁÂ§A¹Cª±¡m°ê¤ý±K¥O II¡n¡C«Ü¿ò¾Ñ§A³o¦¸¨S¯à¦¨¥\¡A§Æ±æ§A¤U¦¸¯à¦³§ó¦nªºªí²{¡C¯¬§A¦n¹B¡C
+Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are very sorry that you did not succeed and hope you will fare better next time. Good luck.	Ken and Roberta Williams ·PÁÂ§A¹Cª±¡m°ê¤ý±K¨Ï II¡n¡C«Ü¿ò¾Ñ§A³o¦¸¨S¯à¦¨¥\¡A§Æ±æ§A¤U¦¸¯à¦³§ó¦nªºªí²{¡C¯¬§A¦n¹B¡C
 As you are dead, I can only permit you to: Restore Game, Restart Game or Take Inventory. Sorry.	¬JµM§A¤w¸g¦º¤F¡A§Ú¥u¯àÅý§A°õ¦æ¡GÅª¨ú¶i«×¡B­«·s¶}©l©Î¬d¬Ýª««~Äæ¡C©êºp¡C
-Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are pleased to see that you are doing so well and hope that your score will keep improving.	Ken and Roberta Williams ·PÁÂ§A¹Cª±¡m°ê¤ý±K¥O II¡n¡C«Ü°ª¿³¬Ý¨£§Aªí²{±o¦p¦¹¥X¦â¡A§Æ±æ§Aªº¤À¼Æ¯à«ùÄò¶i¨B¡C
-Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are delighted by your score and hope you are enjoying the game.	Ken and Roberta Williams ·PÁÂ§A¹Cª±¡m°ê¤ý±K¥O II¡n¡C§Aªº¤À¼Æ¥O¤HªY³ß¡A§Æ±æ§A¼Ö¦b¨ä¤¤¡C
+Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are pleased to see that you are doing so well and hope that your score will keep improving.	Ken and Roberta Williams ·PÁÂ§A¹Cª±¡m°ê¤ý±K¨Ï II¡n¡C«Ü°ª¿³¬Ý¨£§Aªí²{±o¦p¦¹¥X¦â¡A§Æ±æ§Aªº¤À¼Æ¯à«ùÄò¶i¨B¡C
+Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are delighted by your score and hope you are enjoying the game.	Ken and Roberta Williams ·PÁÂ§A¹Cª±¡m°ê¤ý±K¨Ï II¡n¡C§Aªº¤À¼Æ¥O¤HªY³ß¡A§Æ±æ§A¼Ö¦b¨ä¤¤¡C
 You splash around in the water for a while but seem to have forgotten how to swim. Unfortunately, you drown.	§A¦b¤ô¸Ì¼³ÄË¤F¤@·|¨à¡A«o¦n¹³§Ñ°O¤F«ç»ò´åªa¡C«Ü¤£©¯¡A§A²T¦º¤F¡C
 You need to be in the water in order to swim.	§A±o¥ý¶i¨ì¤ô¸Ì¤~¯à´åªa¡C
 You are already swimming!	§A¤w¸g¦b´åªa¤F¡I
 The water is too turbulent to swim in. You have just drowned.	¤ô¬y¤Ó¹L´ø«æ¡AµLªk´åªa¡C§A­è­è·Ä¤ô¨­¤`¤F¡C
 If you have enjoyed this game, please ask your dealer about availability of:	¦pªG§A³ßÅw³o´Ú¹CÀ¸¡AÅwªï¦V¸g¾P°Ó¸ß°Ý¤U¦C§@«~¬O§_¦³³f¡G
 It is unfortunate that you have returned to Daventry without a bride.	«Ü¿ò¾Ñ¡A§A¦^¨ìÀ¹¤Z½T¤ý°ê®É¡A¨­Ãä¨S¦³·s®Q¬Û¦ñ¡C
-Thank you from the King's Quest development team:	°ê¤ý±K¥O¶}µo¹Î¶¤·PÁÂ§A¡G
+Thank you from the King's Quest development team:	°ê¤ý±K¨Ï¶}µo¹Î¶¤·PÁÂ§A¡G
 At this point, I can only permit you to: Restore Game, Restart the Game or Take Inventory. Sorry.	¥Ø«e§A¥u¯à°õ¦æ¡GÅª¨ú¶i«×¡B­«·s¶}©l¹CÀ¸©Î¬d¬Ýª««~Äæ¡C©êºp¡C
-Thank you from the King's Quest quality assurance team:	°ê¤ý±K¥O«~ºÞ¹Î¶¤·PÁÂ§A¡G
+Thank you from the King's Quest quality assurance team:	°ê¤ý±K¨Ï«~ºÞ¹Î¶¤·PÁÂ§A¡G
 The monk declares you man and wife.	­×¤h«Å¥¬§A­Ìµ²¬°¤Ò©d¡C
 Congratulations, King Graham! You have won the hand of beautiful Valanice. May you two live happily ever after!	®¥³ß§A¡A®æ©Ôº~°ê¤ý¡I§A²×©óÄ¹±o¤F¬üÄRªº¥Ë©Ô©gµ·¡CÄ@§A­Ì¥Ã»·©¯ºÖ§Ö¼Ö¡I
 In deep space, a vessel drifts\n  silently.	¦b²`Âãªº¤ÓªÅ¤¤¡A¤@¿´¤ÓªÅ²î\n  ÀRÀR¦aº}¯BµÛ¡C
@@ -1126,7 +1126,7 @@ The flowers are too large to carry around with you.	³o¨Çªá¦·¤Ó¤j¤F¡A¨S¿ìªkÀH¨­Äâ
 The sweet aroma of the huge flowers permeates the air.	³o¨Ç¥¨¤jªá¦·ªº­»²¢®ð®§Äjº©¦bªÅ®ð¤¤¡C
 You catch nothing.	§A¤°»ò¤]¨S³¨¨ì¡C
 The small island offshore has only a few bushes and one large tree growing on it.	¥~®üªº³o®y¤p®q¤W¥uªøµÛ´XÂOÄé¤ì©M¤@´Ê¤j¾ð¡C
-Welcome to King's Quest II	Åwªï¨Ó¨ì¡m°ê¤ý±K¥O II¡n
+Welcome to King's Quest II	Åwªï¨Ó¨ì¡m°ê¤ý±K¨Ï II¡n
 Sword	¼C
 Trident	¤T¤e´u
 Bouquet of Flowers	ªá§ô

@@ -1,17 +1,17 @@
-# CONTEXT — 國王密令 II(King's Quest II)繁中化共用語彙
+# CONTEXT — 國王密使 II(King's Quest II)繁中化共用語彙
 
 兩軌(AGI 1985 原版《Romancing the Throne》、AGD Interactive 2002 重製《Romancing the
 Stones》)**共用同一套譯名**。權威來源:繼承 KQ1 第三波 PC22 官方中文手冊譯名體系
 (`../king_quest1/workplace/CONTEXT.md`);**KQ2 本身查無第三波中文版**
-(2026-08-02 上網考據:zh 維基「國王密令II」條目是 From Software《King's Field》,
+(2026-08-02 上網考據:zh 維基「國王密使II」條目是 From Software《King's Field》,
 與本作無關;Sierra KQ2 無中文手冊紀錄)→ 新名詞為本專案自訂,README 譯名考古章節說明。
 
 ## 一、遊戲名與品牌
 
 | 英文 | 中文 | 出處 |
 |---|---|---|
-| King's Quest | 國王密令 | KQ1 第三波手冊(權威) |
-| King's Quest II: Romancing the Throne | 國王密令 II:情定王座 | 副標自訂(雙關《Romancing the Stone/綠寶石》) |
+| King's Quest | 國王密使 | KQ1 第三波手冊(權威) |
+| King's Quest II: Romancing the Throne | 國王密使 II:情定王座 | 副標自訂(雙關《Romancing the Stone/綠寶石》) |
 | Romancing the Stones(AGDI 重製) | 情定寶石 | 與上對仗;重製版把 Throne 改 Stones 雙關三顆魔法寶石 |
 | AGD Interactive | 保留原文 | 粉絲重製團隊(前身 Tierra) |
 | Sierra On-Line | 保留原文 | — |

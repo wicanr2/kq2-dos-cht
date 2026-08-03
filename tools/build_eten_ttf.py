@@ -23,7 +23,12 @@ W, H = 16, 15
 STRIDE = H * 2  # 16 寬 → 2 bytes/列
 ASC_STRIDE = 15  # 8 寬 → 1 byte/列
 U = 2       # 1 點陣 pixel = U units(em=16、渲染 size 8 → scale 0.5)
-Y_TOP = 13  # 以 pixel 計;實際座標乘 U
+# Y_TOP = 字形最上緣在基線上方幾個 pixel。
+# [雷] AGS 相容模式(ALFONT_FLG_ASCENDER_EQ_HEIGHT)把 face_ascender 鎖成「名目字級」8,
+# alfont 繪字 y 座標 = y + face_ascender - bitmap_top。字形若整個畫在基線上方
+# (舊值 13 → bitmap_top=13px),文字就整體上飄 13-8=5px、第一行頂出訊息框。
+# 設 8 讓 bitmap_top == face_ascender,字形上緣正好落在請求的 y(上 8px、下 7px)。
+Y_TOP = 8
 
 
 def raw(hi, lo):
@@ -97,22 +102,22 @@ def main():
     f = fontforge.font()
     f.encoding = "UnicodeFull"
     f.em = 16
-    f.ascent = 12
-    f.descent = 4
+    f.ascent = 8
+    f.descent = 8
     f.fontname = "EtenBitmap15"
     f.familyname = "Eten Bitmap 15"
     f.fullname = "Eten Bitmap 16x15"
-    # hhea/OS2 行高:超出 em 沒關係,FreeType 照算
-    f.hhea_ascent = (Y_TOP + 1) * U
-    f.hhea_descent = -2 * U
+    # hhea/OS2 行高:上 8px、下 7px(字高 15,基線穿過中段;超出 em 沒關係,FreeType 照算)
+    f.hhea_ascent = Y_TOP * U
+    f.hhea_descent = -(H - Y_TOP) * U
     f.hhea_ascent_add = 0
     f.hhea_descent_add = 0
-    f.os2_winascent = (Y_TOP + 1) * U
-    f.os2_windescent = 2 * U
+    f.os2_winascent = Y_TOP * U
+    f.os2_windescent = (H - Y_TOP) * U
     f.os2_winascent_add = 0
     f.os2_windescent_add = 0
-    f.os2_typoascent = (Y_TOP + 1) * U
-    f.os2_typodescent = -2 * U
+    f.os2_typoascent = Y_TOP * U
+    f.os2_typodescent = -(H - Y_TOP) * U
     f.os2_typoascent_add = 0
     f.os2_typodescent_add = 0
 

@@ -173,7 +173,7 @@ index 45d8913b..eadbdb9a 100644
  
  Stream *AssetManager::OpenAssetFromLib(const AssetLibEx *lib, const String &asset_name) const {
 diff --git a/engines/ags/shared/font/fonts.cpp b/engines/ags/shared/font/fonts.cpp
-index 6cd44ad2..de70cdf5 100644
+index 6cd44ad2..87fd491e 100644
 --- a/engines/ags/shared/font/fonts.cpp
 +++ b/engines/ags/shared/font/fonts.cpp
 @@ -19,6 +19,7 @@
@@ -184,7 +184,7 @@ index 6cd44ad2..de70cdf5 100644
  #include "common/std/algorithm.h"
  #include "ags/lib/alfont/alfont.h"
  #include "common/std/vector.h"
-@@ -99,6 +100,18 @@ static void font_post_init(size_t fontNumber) {
+@@ -99,6 +100,22 @@ static void font_post_init(size_t fontNumber) {
  	// and default linespacing; logical height = nominal height is compatible with the old games
  	font.Metrics.CompatHeight = (font.Info.Flags & FFLG_REPORTNOMINALHEIGHT) != 0 ?
  		font.Metrics.NominalHeight : font.Metrics.RealHeight;
@@ -199,6 +199,10 @@ index 6cd44ad2..de70cdf5 100644
 +		const int vspan = font.Metrics.VExtent.second - font.Metrics.VExtent.first;
 +		font.Metrics.CompatHeight = std::max(std::max(font.Metrics.NominalHeight,
 +			font.Metrics.RealHeight), vspan);
++		debug(1, "CHT font %d: nominal=%d real=%d vspan=[%d..%d]=%d compat=%d outline=%d",
++			(int)fontNumber, font.Metrics.NominalHeight, font.Metrics.RealHeight,
++			font.Metrics.VExtent.first, font.Metrics.VExtent.second, vspan,
++			font.Metrics.CompatHeight, font.Info.AutoOutlineThickness);
 +	}
  
  	if (font.Info.Outline != FONT_OUTLINE_AUTO) {

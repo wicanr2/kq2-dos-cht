@@ -1,4 +1,4 @@
-# 國王密令 II AGS 重製版(Romancing the Stones)翻譯指令 — AGS 批次 subagent 先讀本檔
+# 國王密使 II AGS 重製版(Romancing the Stones)翻譯指令 — AGS 批次 subagent 先讀本檔
 
 ## 任務
 

@@ -19,7 +19,7 @@ Restart  <F9>	重新開始        <F9>	Restart Game <F9>	0.83
 Quit  <Alt-Z>	離開           <Alt Z>	Quit <Alt Z>	0.92
 Joystick  <Ctrl J>	重置搖桿 <Ctrl J>	Reset Joystick <Ctrl J>	0.85
 Fastest	 較快	Faster	0.77
-King's Quest ][ was designed by Roberta Williams.	《國王密令》由Roberta Williams（Roberta Williams）設計。	King's Quest was designed by Roberta Williams.	0.97
+King's Quest ][ was designed by Roberta Williams.	《國王密使》由Roberta Williams（Roberta Williams）設計。	King's Quest was designed by Roberta Williams.	0.97
 The mailbox is empty.	洞裡是空的。	The hole is empty.	0.77
 The mailbox is already open.	閘門已經是開著的了。	The gate is already open.	0.83
 The mailbox is already closed.	閘門已經是關著的了。	The gate is already closed.	0.84
@@ -33,7 +33,7 @@ You can't see into the opening from where you are.	你從這裡看不進那個�
 Which treasure would you like to give to the mermaid?	你想把哪件珍貴的寶物送給那隻老矮精靈？	What precious treasure would you like to give to the old troll?	0.78
 You aren't carrying it.	你身上沒有帶著它。	You are not carrying it.	0.94
 You can't reach it from here.	你從這裡搆不到它。	You cannot reach it from here.	0.95
-ÿ          KING'S QUEST ]I[:	              國王密令	KING'S QUEST	0.77
+ÿ          KING'S QUEST ]I[:	              國王密使	KING'S QUEST	0.77
 Which treasure would you like to give the ghoul?	你想給這隻老矮精靈什麼樣的寶物？	What type of treasure would you like to give the old troll?	0.79
 You don't have it.	你身上沒有它。	You do not have it.	0.92
 You are too far from the log.	你離水太遠了。	You are too far from the water.	0.87
@@ -82,7 +82,7 @@ The heavy door is closed.	門已經關上了。	The door is closed.	0.86
 You have nothing with which to kill a lion.	你沒有東西可以拿來澆熄巨龍的火焰。	You have nothing with which to douse a dragon.	0.83
 You must get closer to do that.	你得靠近一點才能這麼做。	You must be closer to do that.	0.95
 You can't see out the window from here.	你從這裡看不進那個洞裡。	You can't see into the hole from here.	0.83
-            KING'S QUEST II	              國王密令	KING'S QUEST	0.89
+            KING'S QUEST II	              國王密使	KING'S QUEST	0.89
     F1 Displays this message.	    F1 顯示這則說明。	F1 displays this message.	0.96
     F2 Turns the sound off and on.	    F2 切換音效開關。	F2 turns the sound off and on.	0.97
     F3 Retypes the last line typed.	    F3 重新輸入上一行文字。	F3 retypes the last line typed.	0.97
@@ -101,15 +101,15 @@ restart.game	 重新開始	Restart Game	0.75
 quit	 離開	Quit	0.75
 has	擁有：	has:	0.86
 controller	控制	controls	0.78
-KING'S QUEST ][	              國王密令	KING'S QUEST	0.89
+KING'S QUEST ][	              國王密使	KING'S QUEST	0.89
 Graphics:	美術設計：    	Graphics by:	0.86
 %m27.%m25	%m29設定。%m25	%m29set.%m25	0.76
 flag %v111 is set	旗標 %v73 已設定	flag %v73 is set	0.85
 flag %v111 is not set	旗標 %v73 尚未設定	flag %v73 is not set	0.88
-Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are very sorry that you did not succeed and hope you will fare better next time. Good luck.	我們 Sierra 全體同仁感謝你遊玩《國王密令》。很遺憾你這次沒能成功，希望你下次能有更好的表現。祝你好運。	We, at Sierra, wish to thank you for playing King's Quest. We are very sorry that you did not succeed and hope you will fare better next time. Good luck.	0.92
+Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are very sorry that you did not succeed and hope you will fare better next time. Good luck.	我們 Sierra 全體同仁感謝你遊玩《國王密使》。很遺憾你這次沒能成功，希望你下次能有更好的表現。祝你好運。	We, at Sierra, wish to thank you for playing King's Quest. We are very sorry that you did not succeed and hope you will fare better next time. Good luck.	0.92
 As you are dead, I can only permit you to: Restore Game, Restart Game or Take Inventory. Sorry.	由於你已無法繼續遊戲，目前只能執行：讀取進度、重新開始或查看物品欄。抱歉。	As you can no longer continue, I can only permit you to: Restore Game, Restart Game or Take Inventory. Sorry.	0.88
-Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are pleased to see that you are doing so well and hope that your score will keep improving.	我們 Sierra 全體同仁感謝你遊玩《國王密令》。很高興看見你表現得如此出色，希望你的分數能持續進步。	We, at Sierra, wish to thank you for playing King's Quest. We are pleased to see that you are doing so well and hope that your score will keep improving.	0.92
-Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are delighted by your score and hope you are enjoying the game.	我們 Sierra 全體同仁感謝你遊玩《國王密令》。你的分數令人欣喜，希望你樂在其中。	We, at Sierra, wish to thank you for playing King's Quest. We are delighted by your score and hope you are enjoying the game.	0.90
+Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are pleased to see that you are doing so well and hope that your score will keep improving.	我們 Sierra 全體同仁感謝你遊玩《國王密使》。很高興看見你表現得如此出色，希望你的分數能持續進步。	We, at Sierra, wish to thank you for playing King's Quest. We are pleased to see that you are doing so well and hope that your score will keep improving.	0.92
+Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are delighted by your score and hope you are enjoying the game.	我們 Sierra 全體同仁感謝你遊玩《國王密使》。你的分數令人欣喜，希望你樂在其中。	We, at Sierra, wish to thank you for playing King's Quest. We are delighted by your score and hope you are enjoying the game.	0.90
 At this point, I can only permit you to: Restore Game, Restart the Game or Take Inventory. Sorry.	由於你已無法繼續遊戲，目前只能執行：讀取進度、重新開始或查看物品欄。抱歉。	As you can no longer continue, I can only permit you to: Restore Game, Restart Game or Take Inventory. Sorry.	0.83
 There are not many flowers here.	這裡沒有地穴人。	There are not any leprechauns here.	0.84
 There are not many bushes or shrubs here.	這裡沒有地穴人。	There are not any leprechauns here.	0.68

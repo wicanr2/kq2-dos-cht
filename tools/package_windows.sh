@@ -66,7 +66,7 @@ INI_TMPL="$STAGE/extra/scummvm.ini.default"
   echo "themepath=extra"
   echo
   echo "[kq2agi]"
-  echo "description=國王密令 II（1985 AGI 原版）"
+  echo "description=國王密使 II（1985 AGI 原版）"
   echo "engineid=agi"
   echo "gameid=kq2"
   echo "extrapath=extra"
@@ -74,7 +74,7 @@ INI_TMPL="$STAGE/extra/scummvm.ini.default"
   [ -f "$STAGE/extra/MT32_CONTROL.ROM" ] && echo "music_driver=mt32"
   echo
   echo "[kq2agdi]"
-  echo "description=國王密令 II（2002 AGS 重製版,英語語音中文字幕）"
+  echo "description=國王密使 II（2002 AGS 重製版,英語語音中文字幕）"
   echo "engineid=ags"
   echo "gameid=kq2agdi"
   echo "extrapath=extra"
@@ -127,14 +127,14 @@ fi
 
 printf '\xEF\xBB\xBF' > "$STAGE/README.txt"
 cat >> "$STAGE/README.txt" <<TXT
-國王密令 II（King's Quest II）繁體中文化 — Windows x86_64 $README_TITLE
+國王密使 II（King's Quest II）繁體中文化 — Windows x86_64 $README_TITLE
 
 【怎麼玩】
   1. 把整個 ZIP 解開到同一個資料夾(不要只解出 .bat 單獨執行)
   2. 雙擊 PLAY-KQ2-CHT.bat
   3. ScummVM 清單裡有兩個項目,挑一個雙擊:
-       國王密令 II(1985 AGI 原版)
-       國王密令 II(2002 AGS 重製版,英語語音中文字幕)
+       國王密使 II(1985 AGI 原版)
+       國王密使 II(2002 AGS 重製版,英語語音中文字幕)
 
   .bat 只做兩件事:切到自己所在的資料夾、第一次執行時把 extra\\scummvm.ini.default
   複製成 scummvm.ini,然後啟動 scummvm.exe。若它閃一下就關掉,多半是 ZIP 沒有完整解開,

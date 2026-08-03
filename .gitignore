@@ -47,3 +47,4 @@ screenshots/*
 # ScummVM 測試殘留存檔
 *.999
 kq2agdi.[0-9]*
+kq2agdi-*.dat

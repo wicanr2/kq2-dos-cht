@@ -43,7 +43,9 @@ python3 tools/merge_translations.py translation/skeleton_ags_combined.tsv \
 python3 tools/build_ags_tra.py translation/ags_final.tsv -o dist-cht/chinese.tra \
     --game-uid 1025889151 --game-name "King's Quest II"
 
-# 部署:tra + 倚天 TTF(蓋 0-8 全字型槽)
+# 部署:tra + 中文 TTF(蓋 0-8 全字型槽)。
+# [雷] 字型單一真相是 dist-cht/(2026-08-03 改 12px 文泉驛後,這裡曾殘留舊路徑
+# extract/eten15.ttf 造成遊戲目錄一直是 16px 舊字)。
 cp dist-cht/chinese.tra game/KQ2VGA/
-for n in 0 1 2 3 4 5 6 7 8; do cp extract/eten15.ttf "game/KQ2VGA/agsfnt$n.ttf"; done
-echo "部署完成:game/KQ2VGA/chinese.tra + agsfnt0-8.ttf"
+for n in 0 1 2 3 4 5 6 7 8; do cp "dist-cht/agsfnt$n.ttf" "game/KQ2VGA/agsfnt$n.ttf"; done
+echo "部署完成:game/KQ2VGA/chinese.tra + agsfnt0-8.ttf(源:dist-cht)"

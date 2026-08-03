@@ -33,7 +33,7 @@ echo ">>    staged $(ls "$CHT_DIR" | wc -l) 個中文資料檔:"
 ls "$CHT_DIR"
 
 cat > "$APP/Contents/Resources/README-cht.txt" <<'EOF'
-國王密令 II(King's Quest II)繁體中文化 — macOS 版
+國王密使 II(King's Quest II)繁體中文化 — macOS 版
 
 本 .app 只含中文化過的 ScummVM 引擎與中文資料,不含遊戲本身。
 AGI 1985 原版請自備;AGS 重製版(Romancing the Stones)到 AGD Interactive
@@ -67,7 +67,7 @@ AGI 1985 原版請自備;AGS 重製版(Romancing the Stones)到 AGD Interactive
    自備 MT32_CONTROL.ROM 與 MT32_PCM.ROM 放進遊戲資料夾,
    音效選項選 Roland MT-32。AGS 重製版用自己的數位音樂,不需要 ROM。
 
-譯名沿用第三波資訊《國王密令》PC22 中文說明書體系(KQ2 查無第三波中文版,
+譯名沿用第三波資訊《國王密使》PC22 中文說明書體系(KQ2 查無第三波中文版,
 新名詞依 KQ1 glossary 延伸,詳見 repo README 譯名考古章節)。
 repo:https://github.com/wicanr2/kq2-dos-cht
 EOF

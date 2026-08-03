@@ -97,7 +97,7 @@ extrapath=$EXTRA
 themepath=$EXTRA
 
 [kq2agi]
-description=國王密令 II（1985 AGI 原版）
+description=國王密使 II（1985 AGI 原版）
 engineid=agi
 gameid=kq2
 extrapath=$EXTRA
@@ -105,7 +105,7 @@ $( [ -n "$AGI_PATH" ] && echo "path=$AGI_PATH" )
 $MT32LINE
 
 [kq2agdi]
-description=國王密令 II（2002 AGS 重製版,英語語音中文字幕）
+description=國王密使 II（2002 AGS 重製版,英語語音中文字幕）
 engineid=ags
 gameid=kq2agdi
 extrapath=$EXTRA
@@ -122,7 +122,7 @@ chmod +x "$APPDIR/AppRun"
 cat > "$APPDIR/kq2-cht.desktop" <<DESK
 [Desktop Entry]
 Type=Application
-Name=國王密令 II（King's Quest II，繁體中文版）
+Name=國王密使 II（King's Quest II，繁體中文版）
 Comment=King's Quest II 繁體中文化 — ScummVM patch（AGI 1985 + AGS 2002 重製雙版）
 Exec=AppRun
 Icon=kq2-cht

@@ -1,4 +1,4 @@
-# 國王密令 II(King's Quest II)翻譯指令 — 所有翻譯 subagent 先讀本檔
+# 國王密使 II(King's Quest II)翻譯指令 — 所有翻譯 subagent 先讀本檔
 
 ## 你的任務
 

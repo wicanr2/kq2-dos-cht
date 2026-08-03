@@ -67,7 +67,7 @@ Quit  <Alt-Z>	離開       <Alt-Z>
 Color/BW  <Ctrl R>	彩色/黑白  <Ctrl R>
 Joystick  <Ctrl J>	搖桿設定  <Ctrl J>
 Fastest	最快
-King's Quest ][ was designed by Roberta Williams.	《國王密令 II》由 Roberta Williams 設計。
+King's Quest ][ was designed by Roberta Williams.	《國王密使 II》由 Roberta Williams 設計。
 You should do nothing with the fence!	你不該對這道圍籬做任何事！
 You see a low white fence.	你看到一道低矮的白色圍籬。
 The cozy cottage is located in a thick wood. A patio shades the front entrance and flowers adorn a window box.	這棟溫馨的小屋座落在茂密的樹林裡。門廊為入口遮蔭，窗台上的花朵點綴著小屋。
@@ -198,7 +198,7 @@ You are in a grove of giant trees. A sign appears to be attached to the back of 
 ÿ   engineer aboard the space lab,	    服務於太空實驗室的清潔
 ÿ  Arcada. Save Xenon from those bad	   工程師，阿卡達號。從那些
 ÿ  boys of the universe, the Sariens!	   宇宙惡棍手中拯救賽儂星，
-ÿ          KING'S QUEST ]I[:	           國王密令 ]I[：
+ÿ          KING'S QUEST ]I[:	           國王密使 ]I[：
 ÿ          To Heir Is Human	           繼承者的考驗
 ÿ  You are Gwydion, young slave to	   你是格威迪恩，年輕的奴隸，
 ÿ the evil wizard Mannanan. Discover	  侍奉邪惡巫師曼納南。你將
@@ -632,7 +632,7 @@ Narrow steps spiral up the white quartz tower. The entrance to the tower is at t
 From where you are standing, you can only see the gorgeous pink sky through the window.	從你站的位置，只能透過窗口看見絢麗的粉紅色天空。
 You can't see out the window from here.	你在這裡看不到窗外的景色。
 You land on the hard floor of the tower and are instantly killed.	你摔落在堅硬的塔內地面上，當場喪命。
-            KING'S QUEST II	            國王密令 II
+            KING'S QUEST II	            國王密使 II
     F1 Displays this message.	    F1 顯示這則說明。
     F2 Turns the sound off and on.	    F2 切換音效開關。
     F3 Retypes the last line typed.	    F3 重新輸入上一行文字。
@@ -837,9 +837,9 @@ obj.in.box	物件在方框中
 center.posn	置中座標
 right.posn	靠右座標
 (c) 1987 Sierra On-Line Inc.	(c) 1987 Sierra On-Line Inc.
-King's Quest ][ - Romancing The Throne	國王密令 II ─ 情定王座
+King's Quest ][ - Romancing The Throne	國王密使 II ─ 情定王座
 Version 2.2	版本 2.2
-KING'S QUEST ][	              國王密令 II
+KING'S QUEST ][	              國王密使 II
 Designed & Written By:	設計與撰寫：
 Game Logic:	遊戲邏輯：
 Development System:	開發系統：
@@ -901,18 +901,18 @@ is.carpet.room is set	「魔毯房間」旗標已設定
 egoFallingCliff is set	「主角正從懸崖墜落」旗標已設定
 ego.falling.chasm is set	「主角正墜入深谷」旗標已設定
 ego.fell is set	「主角已墜落」旗標已設定
-Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are very sorry that you did not succeed and hope you will fare better next time. Good luck.	Ken and Roberta Williams 感謝你遊玩《國王密令 II》。很遺憾你這次沒能成功，希望你下次能有更好的表現。祝你好運。
+Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are very sorry that you did not succeed and hope you will fare better next time. Good luck.	Ken and Roberta Williams 感謝你遊玩《國王密使 II》。很遺憾你這次沒能成功，希望你下次能有更好的表現。祝你好運。
 As you are dead, I can only permit you to: Restore Game, Restart Game or Take Inventory. Sorry.	既然你已經死了，我只能讓你執行：讀取進度、重新開始或查看物品欄。抱歉。
-Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are pleased to see that you are doing so well and hope that your score will keep improving.	Ken and Roberta Williams 感謝你遊玩《國王密令 II》。很高興看見你表現得如此出色，希望你的分數能持續進步。
-Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are delighted by your score and hope you are enjoying the game.	Ken and Roberta Williams 感謝你遊玩《國王密令 II》。你的分數令人欣喜，希望你樂在其中。
+Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are pleased to see that you are doing so well and hope that your score will keep improving.	Ken and Roberta Williams 感謝你遊玩《國王密使 II》。很高興看見你表現得如此出色，希望你的分數能持續進步。
+Ken and Roberta Williams wish to thank you for playing King's Quest ][. We are delighted by your score and hope you are enjoying the game.	Ken and Roberta Williams 感謝你遊玩《國王密使 II》。你的分數令人欣喜，希望你樂在其中。
 The water is too turbulent to swim in. You have just drowned.	水流太過湍急，無法游泳。你剛剛溺水身亡了。
 If you have enjoyed this game, please ask your dealer about availability of:	如果你喜歡這款遊戲，歡迎向經銷商詢問下列作品是否有貨：
 "King's Quest III--To heir is human, to really foul things up takes a computer".	"King's Quest III--To heir is human, to really foul things up takes a computer".
 It is unfortunate that you have returned to Daventry without a bride.	很遺憾，你回到戴凡確王國時，身邊沒有新娘相伴。
-Thank you from the King's Quest development team:	國王密令開發團隊感謝你：
+Thank you from the King's Quest development team:	國王密使開發團隊感謝你：
 Ken, Roberta, Sol, Jeff, Chris, Scott, Doug, Mark, Al, Dale, and Emo.	Ken, Roberta, Sol, Jeff, Chris, Scott, Doug, Mark, Al, Dale, and Emo.
 At this point, I can only permit you to: Restore Game, Restart the Game or Take Inventory. Sorry.	目前你只能執行：讀取進度、重新開始遊戲或查看物品欄。抱歉。
-Thank you from the King's Quest quality assurance team:	國王密令品管團隊感謝你：
+Thank you from the King's Quest quality assurance team:	國王密使品管團隊感謝你：
 Larry, Susan, Russ, Bob and Kim.	Larry, Susan, Russ, Bob and Kim.
 The monk declares you man and wife.	修士宣布你們結為夫妻。
 Congratulations, King Graham! You have won the hand of beautiful Valanice. May you two live happily ever after!	恭喜你，格拉漢國王！你終於贏得了美麗的瓦拉妮絲。願你們永遠幸福快樂！
@@ -1099,7 +1099,7 @@ The small island offshore has only a few bushes and one large tree growing on it
 _	_
 >	>
 KQ2	KQ2
-Welcome to King's Quest II	歡迎來到《國王密令 II》
+Welcome to King's Quest II	歡迎來到《國王密使 II》
 ?	?
 Sword	劍
 Trident	三叉戟

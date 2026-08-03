@@ -87,7 +87,7 @@ extrapath=$EXTRA
 themepath=$EXTRA
 
 [kq2agi]
-description=國王密令 II(1985 AGI 原版)
+description=國王密使 II(1985 AGI 原版)
 engineid=agi
 gameid=kq2
 path=$GAMEROOT/KQ2
@@ -95,7 +95,7 @@ extrapath=$EXTRA
 $MT32LINE
 
 [kq2agdi]
-description=國王密令 II(2002 AGS 重製版,英語語音中文字幕)
+description=國王密使 II(2002 AGS 重製版,英語語音中文字幕)
 engineid=ags
 gameid=kq2agdi
 path=$GAMEROOT/KQ2VGA
@@ -127,7 +127,7 @@ FIX
 chmod +x "$WRAP/修復-macOS.command"
 
 cat > "$WRAP/ScummVM.app/Contents/Resources/README-cht.txt" <<'RM'
-國王密令 II(King's Quest II)繁體中文化 — macOS 完整包,開箱即玩
+國王密使 II(King's Quest II)繁體中文化 — macOS 完整包,開箱即玩
 
 內含中文化過的 ScummVM 引擎、中文資料、兩個版本的遊戲本體
 (AGS 重製版含英語語音包與音樂包),以及 MT-32 ROM。
@@ -139,14 +139,14 @@ cat > "$WRAP/ScummVM.app/Contents/Resources/README-cht.txt" <<'RM'
 
 【玩哪一版】
   開起來是 ScummVM 的遊戲清單,裡面已經放好兩個項目:
-    國王密令 II(1985 AGI 原版)
-    國王密令 II(2002 AGS 重製版,英語語音中文字幕)
+    國王密使 II(1985 AGI 原版)
+    國王密使 II(2002 AGS 重製版,英語語音中文字幕)
   路徑與中文設定都預先填好了,直接雙擊就能玩。
 
 【音樂】
   AGI 版已預設 Roland MT-32(包內附 ROM);AGS 重製版用自己的數位配樂。
 
-譯名沿用第三波資訊《國王密令》PC22 中文說明書體系(KQ2 查無第三波中文版,
+譯名沿用第三波資訊《國王密使》PC22 中文說明書體系(KQ2 查無第三波中文版,
 新名詞依 KQ1 glossary 延伸)。
 RM
 
