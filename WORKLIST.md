@@ -90,6 +90,23 @@
 - [x] dist-all/ 三平台 full 齊(win64 210M / Linux 151M / macOS 217M,均含兩軌遊戲+
   語音音樂包+片頭影片+MT-32 ROM)+ ENGINE.txt 指紋(macOS 取自 CI artifact 實體)
 
+## 已完成(v1.1 修訂,2026-08-03,使用者指示)
+
+- [x] **遊戲名改「國王密使」**(台灣通行譯名;人名地名仍沿 KQ1 PC22 體系)。
+  AGI 重烘 Big5 表+字型、AGS 走 converge 表收斂(deploy 會從批次源重建 final,
+  sed final 沒用——教訓:譯名改動一律進 converge 表)。啟動器/README/打包文案同步。
+- [x] **AGS 字型改 12px 文泉驛點陣宋**(`tools/build_wqy12_ttf.py`,GPL+嵌入例外):
+  320×200 下 16px 長旁白爆框;12px 六行旁白含留白全收納,實機驗證。
+  三個字型雷:(a) AGS 相容模式 face_ascender=8,字形畫太高會上飄
+  (bitmap_top 須 ≤8px);(b) fontforge em=ascent+descent,先設 f.em 再改 ascent
+  會產出怪 upm → 非整數縮放筆畫破損;(c) VExtent 取 font-wide bbox,
+  BDF 雜字集高字形會把行距從 12 撐到 19 → 碼位範圍過濾+像素硬裁。
+- [x] deploy_ags_cht.sh 字型來源改 dist-cht 單一真相(舊路徑殘留 16px 造成
+  「改了沒生效」假象)
+- [x] 推廣片 v2(78s):四段引擎實機 x11grab 側錄(AGI 標題/王座廳魔鏡幻象、
+  AGS 12px 字幕/帆船離港)取代靜態圖為主;標題卡改國王密使
+- [x] Linux/Windows 重打包+驗收(禁品 0、反查缺件 0、wine 啟動器「國王密使 II」實機圖)
+
 ## 待辦(收尾餘項)
 
 - [ ] AGS 長字串斷行混雜態靜態核對(deploy 後未跑完整 crawl 比對;實機抽查已過)
