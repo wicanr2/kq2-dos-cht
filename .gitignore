@@ -40,8 +40,9 @@ translation/ags_done/
 promo/
 dist-macos/
 
-# headless 驗證截圖(過程性產物)
-screenshots/
+# headless 驗證截圖(過程性產物);readme/ 子夾是 README 精選圖,入庫
+screenshots/*
+!screenshots/readme/
 
 # ScummVM 測試殘留存檔
 *.999

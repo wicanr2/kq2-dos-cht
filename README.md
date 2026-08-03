@@ -23,7 +23,7 @@
 
 | AGI 1985 原版 | AGS 2002 重製版 |
 |---|---|
-| ![原版中文標題](screenshots/agi_title4.png) | ![重製版對白](screenshots/cjk_roommsg.png) |
+| ![原版中文標題](screenshots/readme/agi-title.png) | ![重製版中文對白](screenshots/readme/ags-dialog.png) |
 | 標題、狀態列、對白全中文,640×400 | 英文語音+繁中字幕,VGA 手繪畫面 |
 
 ---
@@ -40,6 +40,11 @@
 瓦拉妮絲、吸血鬼**考爾道伯爵**一家的悲劇、暗中操盤的**黑斗篷會**——原版裡只是
 背景板的角色,在重製版都有了自己的故事。Sierra 傳奇配音員 Josh Mandel 錄了格拉漢的
 全部台詞。這個重製版是免費的,AGD Interactive 官網至今仍在發布。
+
+| 1985:EGA 向量背景、打字輸入 | 2002:VGA 手繪、滑鼠介面 |
+|---|---|
+| ![王座廳開場](screenshots/readme/agi-dialog.png) | ![重製版主選單](screenshots/readme/ags-menu.png) |
+| 加冕日的王座廳,魔鏡就掛在後牆 | 重製版主選單(點陣美術,保留英文原貌,見〈已知限制〉) |
 
 兩版文字正規化比對後,重疊率不到 2%——重製版幾乎每一句都是新寫的。
 所以兩軌譯文各自翻,只有譯名與語感共用同一套規範(`CONTEXT.md`)。
