@@ -79,7 +79,8 @@ fi
 MT32LINE=""
 [ -f "$EXTRA/MT32_CONTROL.ROM" ] && MT32LINE="music_driver=mt32"
 
-if [ ! -f "$CFG" ]; then
+# 每次啟動都重寫設定檔。舊版只在檔案不存在時寫,玩家把資料夾搬過位置之後,留下來的
+# 絕對路徑就永遠是錯的,ScummVM 開起來是空清單也沒有錯誤訊息(GitHub issue #1)。
 cat > "$CFG" <<EOF
 [scummvm]
 gui_language=en
@@ -103,9 +104,24 @@ extrapath=$EXTRA
 translation=chinese
 cht_font_realheight=true
 EOF
-fi
 
-"$BIN" --config="$CFG"
+# 直接讓玩家在終端機選版本再啟動對應 target。走 ScummVM 的圖形清單多一層,
+# 玩家若不是從這支 .command 進來(直接雙擊 .app)就會看到空清單,不知道發生什麼事。
+clear
+echo "========================================"
+echo "    請選擇要啟動的《國王密使 II》版本："
+echo "========================================"
+echo "  [1] 2002 AGS 重製版（英語語音中文字幕）"
+echo "  [2] 1985 AGI 原版（像素風格）"
+echo "========================================"
+read -p "請輸入選單編號 [1 或 2，預設 1]: " CHOICE
+case "$CHOICE" in
+  2) TARGET="kq2agi";  echo "正在啟動：1985 AGI 原版…" ;;
+  *) TARGET="kq2agdi"; echo "正在啟動：2002 AGS 重製版…" ;;
+esac
+echo
+
+"$BIN" --config="$CFG" "$TARGET"
 rc=$?
 if [ $rc -ne 0 ]; then
   echo
@@ -138,10 +154,10 @@ cat > "$WRAP/ScummVM.app/Contents/Resources/README-cht.txt" <<'RM'
   未簽署的 app 若直接開會被 Gatekeeper 擋下。
 
 【玩哪一版】
-  開起來是 ScummVM 的遊戲清單,裡面已經放好兩個項目:
-    國王密使 II(1985 AGI 原版)
-    國王密使 II(2002 AGS 重製版,英語語音中文字幕)
-  路徑與中文設定都預先填好了,直接雙擊就能玩。
+  PLAY-KQ2-CHT.command 會在終端機問你要玩哪一版:
+    [1] 2002 AGS 重製版(英語語音中文字幕)
+    [2] 1985 AGI 原版(像素風格)
+  輸入 1 或 2 按 Enter 即可,路徑與中文設定都預先填好了。
 
 【音樂】
   AGI 版已預設 Roland MT-32(包內附 ROM);AGS 重製版用自己的數位配樂。

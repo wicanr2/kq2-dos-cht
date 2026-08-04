@@ -113,7 +113,7 @@ index 81421b47..930db287 100644
  uint16 AgiEngine::processAGIEvents() {
  	ScreenObjEntry *screenObjEgo = &_game.screenObjTable[SCREENOBJECTS_EGO_ENTRY];
 diff --git a/engines/agi/graphics.cpp b/engines/agi/graphics.cpp
-index 1bb1d202..1119ac85 100644
+index 1bb1d202..4486708c 100644
 --- a/engines/agi/graphics.cpp
 +++ b/engines/agi/graphics.cpp
 @@ -26,6 +26,7 @@
@@ -281,14 +281,14 @@ index 1bb1d202..1119ac85 100644
 +void GfxMgr::drawBig5CharacterOnDisplay(int16 x, int16 y, uint16 big5, byte foreground, byte background) {
 +	if (!_chtFont)
 +		return;
-+	// background 非 0 才填底（Big5Font 只畫前景 pixel）。0 = 透明，直接畫在既有畫面上
-+	//（標題年齡提示疊在標題美術上；訊息框則 background=15 白底，黑字清楚無灰底）。
-+	if (background != 0) {
-+		for (int16 cy = 0; cy < 16; cy++) {
-+			byte *rowPtr = _displayScreen + (y + cy) * _displayScreenWidth + x;
-+			for (int16 cx = 0; cx < 16; cx++)
-+				rowPtr[cx] = background;
-+		}
++	// 一律填底（Big5Font 只畫前景 pixel），與原生 drawCharacterOnDisplay() 一致——它對每個
++	// 非字形像素都寫 background，AGI 沒有「透明字格」這回事。
++	// [雷] 早期版本把 background==0 當透明,反白選單(前景 15/背景 0,原生會填黑底白字)就少了
++	// 黑底,白字落在白色選單盒上=整個字消失(GitHub issue #1「反白後字不見」)。
++	for (int16 cy = 0; cy < 16; cy++) {
++		byte *rowPtr = _displayScreen + (y + cy) * _displayScreenWidth + x;
++		for (int16 cx = 0; cx < 16; cx++)
++			rowPtr[cx] = background;
 +	}
 +	byte *dest = _displayScreen + y * _displayScreenWidth + x;
 +	_chtFont->drawBig5Char(dest, big5, 16, 16, _displayScreenWidth, foreground, background, false, 1);
@@ -389,6 +389,92 @@ index 3c19773e..30c44ef8 100644
  			key = event.kbd.ascii;
  			if (event.kbd.keycode >= Common::KEYCODE_KP0 && event.kbd.keycode <= Common::KEYCODE_KP9) {
  				if (!(event.kbd.flags & Common::KBD_NUM)) {
+diff --git a/engines/agi/menu.cpp b/engines/agi/menu.cpp
+index 922c2b86..93988146 100644
+--- a/engines/agi/menu.cpp
++++ b/engines/agi/menu.cpp
+@@ -29,6 +29,38 @@
+ 
+ namespace Agi {
+ 
++// 繁體中文化：選單文字的顯示欄寬。Big5（lead 0x81-0xFE + trail）一個字佔一格＝1 欄，
++// 其餘每 byte 1 欄。選單的欄位起點、盒寬、關閉時的還原區塊全部照 textLen 算，所以
++// textLen 必須是「畫出來佔幾欄」，不是 byte 數。
++static int16 chtDisplayLen(const Common::String &text) {
++	int16 cols = 0;
++	uint32 i = 0;
++	while (i < text.size()) {
++		const byte c = (byte)text[i];
++		if (c >= 0x81 && c <= 0xFE && i + 1 < text.size())
++			i += 2;
++		else
++			i++;
++		cols++;
++	}
++	return cols;
++}
++
++// 前 maxCols 欄佔幾個 byte（不會把 Big5 字切成一半）。
++static uint32 chtBytesForCols(const Common::String &text, int16 maxCols) {
++	uint32 i = 0;
++	int16 cols = 0;
++	while (i < text.size() && cols < maxCols) {
++		const byte c = (byte)text[i];
++		if (c >= 0x81 && c <= 0xFE && i + 1 < text.size())
++			i += 2;
++		else
++			i++;
++		cols++;
++	}
++	return i;
++}
++
+ GfxMenu::GfxMenu(AgiEngine *vm, GfxMgr *gfx, PictureMgr *picture, TextMgr *text) {
+ 	_vm = vm;
+ 	_gfx = gfx;
+@@ -82,7 +114,11 @@ void GfxMenu::addMenu(const char *menuText) {
+ 		if (menuEntry->text == " Special ")
+ 			menuEntry->text = "Special ";
+ 
+-	menuEntry->textLen = menuEntry->text.size();
++	// 繁體中文化：在「加入選單時」就換成中譯，長度也改算顯示欄寬。若只在繪製時才換中文，
++	// 這裡算出的 column／maxItemTextLen 仍是英文的 byte 長度，畫出來的中文寬度對不上，
++	// 關選單時 render_Block 蓋不到畫出去的部分 → 畫面殘留（GitHub issue #1）。
++	menuEntry->text = Common::String(_gfx->getChtTranslation(menuEntry->text.c_str()));
++	menuEntry->textLen = chtDisplayLen(menuEntry->text);
+ 
+ 	if (!_vm->isLanguageRTL()) {
+ 		// Cut menu name in case menu bar is full
+@@ -90,10 +126,11 @@ void GfxMenu::addMenu(const char *menuText) {
+ 		// Original interpreter had graphical issues in this case
+ 		// TODO: this whole code needs to get reworked anyway to support different types of menu bars depending on platform
+ 		curColumnEnd += menuEntry->textLen;
+-		while ((menuEntry->textLen) && (curColumnEnd > 40)) {
+-			menuEntry->text.deleteLastChar();
+-			menuEntry->textLen--;
+-			curColumnEnd--;
++		if (curColumnEnd > 40) {
++			// 繁體中文化：以顯示欄為單位截斷（原本逐 byte 刪，會把 Big5 字砍成半個變亂碼）
++			const int16 keepCols = menuEntry->textLen - (curColumnEnd - 40);
++			menuEntry->text.erase(chtBytesForCols(menuEntry->text, MAX<int16>(keepCols, 0)));
++			menuEntry->textLen = chtDisplayLen(menuEntry->text);
+ 		}
+ 	}
+ 
+@@ -130,7 +167,12 @@ void GfxMenu::addMenuItem(const char *menuItemText, uint16 controllerSlot) {
+ 
+ 	menuItemEntry->enabled = true;
+ 	menuItemEntry->text = menuItemText;
+-	menuItemEntry->textLen = menuItemEntry->text.size();
++	// 繁體中文化：同 addMenu()，加入時就換中譯並改算顯示欄寬。
++	// 這裡的 textLen 會決定 maxItemTextLen → 選單盒寬與關閉時的還原區塊；
++	// 例：「Quit  <Alt-Z>」14 欄，中譯「離開       <Alt-Z>」17 欄，照英文算就會有 3 欄
++	// 畫在盒外還原不到（issue #1 畫面殘留的「Z>」）。
++	menuItemEntry->text = Common::String(_gfx->getChtTranslation(menuItemEntry->text.c_str()));
++	menuItemEntry->textLen = chtDisplayLen(menuItemEntry->text);
+ 	menuItemEntry->controllerSlot = controllerSlot;
+ 
+ 	// Original interpreter on PC used the length of the first item for drawing
 diff --git a/engines/agi/op_cmd.cpp b/engines/agi/op_cmd.cpp
 index 6d27452b..cb018272 100644
 --- a/engines/agi/op_cmd.cpp
@@ -468,7 +554,7 @@ index 40cd61af..90a816d0 100644
  	switch (_vm->_renderMode) {
  	case Common::kRenderAmiga:
 diff --git a/engines/agi/text.cpp b/engines/agi/text.cpp
-index cc02816b..d06fd0fb 100644
+index cc02816b..5f05d9f2 100644
 --- a/engines/agi/text.cpp
 +++ b/engines/agi/text.cpp
 @@ -338,6 +338,10 @@ Common::String rightAlign(Common::String line, va_list args) {
@@ -482,7 +568,7 @@ index cc02816b..d06fd0fb 100644
  	Common::String textString;
  	if (_vm->isLanguageRTL()) {
  		textString = textPtr;
-@@ -357,11 +361,37 @@ void TextMgr::displayText(const char *textPtr, bool disabledLook) {
+@@ -357,11 +361,47 @@ void TextMgr::displayText(const char *textPtr, bool disabledLook) {
  		if (!curCharacter)
  			break;
  
@@ -504,9 +590,19 @@ index cc02816b..d06fd0fb 100644
 +	TextPos_Struct charCurPos;
 +	charPos_Get(&charCurPos);
 +
-+	// 用未經點陣字 invert 轉換的「原始意圖色」：訊息框=黑字(0)/白底(15)、標題年齡提示=白字(15)/透明(0)。
-+	// 不用 combinedBackground——那含 invert 位(0x08)是給 8x8 點陣字 XOR 反白用的，Big5 直接填會變灰底。
-+	_gfx->drawBig5Character(charCurPos.row, charCurPos.column, big5, _textAttrib.foreground, _textAttrib.background);
++	// 取「原始意圖色」，兩種模式取的欄位不同（charAttrib_Set() 對兩種模式的填法本來就不一樣）：
++	//  - 圖形模式：用 foreground/background。combined* 帶著 invert 位(0x08)，那是給 8x8 點陣字
++	//    XOR 反白用的，Big5 直接拿去填會變灰底。
++	//  - 文字模式（物品欄、存讀檔等整頁文字畫面）：calculateTextBackground() 在非 gfxMode 時
++	//    一律回 0，background 不帶資訊，真正的顏色在 combined* 裡。拿 background=0 去填，
++	//    整頁白底會變成一條條黑棒、字也看不見。
++	byte fg = _textAttrib.foreground;
++	byte bg = _textAttrib.background;
++	if (!_vm->_game.gfxMode) {
++		fg = _textAttrib.combinedForeground;
++		bg = _textAttrib.combinedBackground;
++	}
++	_gfx->drawBig5Character(charCurPos.row, charCurPos.column, big5, fg, bg);
 +
 +	// 640x400 hi-res：字格寬=16px，一個 16x16 中文字佔 1 格
 +	charCurPos.column += 1;
@@ -520,7 +616,7 @@ index cc02816b..d06fd0fb 100644
  void TextMgr::displayCharacter(byte character, bool disabledLook) {
  	TextPos_Struct charCurPos;
  
-@@ -426,7 +456,18 @@ void TextMgr::printAt(int16 textNr, int16 textPos_Row, int16 textPos_Column, int
+@@ -426,7 +466,18 @@ void TextMgr::printAt(int16 textNr, int16 textPos_Row, int16 textPos_Column, int
  }
  
  bool TextMgr::messageBox(const char *textPtr) {
@@ -539,7 +635,7 @@ index cc02816b..d06fd0fb 100644
  
  	if (_vm->getFlag(VM_FLAG_OUTPUT_MODE)) {
  		// non-blocking window
-@@ -630,6 +671,19 @@ void TextMgr::closeWindow(bool ttsStopSpeech) {
+@@ -630,6 +681,19 @@ void TextMgr::closeWindow(bool ttsStopSpeech) {
  
  	_messageState.dialogue_Open = false;
  	_messageState.window_Active = false;
@@ -559,7 +655,7 @@ index cc02816b..d06fd0fb 100644
  }
  
  void TextMgr::statusRow_Set(int16 row) {
-@@ -1179,6 +1233,28 @@ void TextMgr::stringRememberForAutoComplete(bool entered) {
+@@ -1179,6 +1243,28 @@ void TextMgr::stringRememberForAutoComplete(bool entered) {
   * @param originalText  String to wrap.
   * @param maxWidth      Length of line.
   */
@@ -588,7 +684,7 @@ index cc02816b..d06fd0fb 100644
  char *TextMgr::stringWordWrap(const char *originalText, int16 maxWidth, int16 *calculatedWidthPtr, int16 *calculatedHeightPtr) {
  	static char resultWrappedBuffer[2000];
  	int16 boxWidth = 0;
-@@ -1214,10 +1290,11 @@ char *TextMgr::stringWordWrap(const char *originalText, int16 maxWidth, int16 *c
+@@ -1214,10 +1300,11 @@ char *TextMgr::stringWordWrap(const char *originalText, int16 maxWidth, int16 *c
  		}
  		byte wordEndChar = originalText[curReadPos];
  
@@ -602,7 +698,7 @@ index cc02816b..d06fd0fb 100644
  			// Not enough space left
  
  			// If first character right after the new line is a space, skip over it
-@@ -1225,13 +1302,15 @@ char *TextMgr::stringWordWrap(const char *originalText, int16 maxWidth, int16 *c
+@@ -1225,13 +1312,15 @@ char *TextMgr::stringWordWrap(const char *originalText, int16 maxWidth, int16 *c
  				if (originalText[wordStartPos] == ' ') {
  					wordStartPos++;
  					wordLen--;
@@ -622,7 +718,7 @@ index cc02816b..d06fd0fb 100644
  			}
  
  			// Add new line
-@@ -1246,10 +1325,10 @@ char *TextMgr::stringWordWrap(const char *originalText, int16 maxWidth, int16 *c
+@@ -1246,10 +1335,10 @@ char *TextMgr::stringWordWrap(const char *originalText, int16 maxWidth, int16 *c
  				break;
  		}
  
@@ -636,7 +732,7 @@ index cc02816b..d06fd0fb 100644
  		curWritePos += wordLen;
  
  		if (wordEndChar == 0x0A) {
-@@ -1344,7 +1423,10 @@ char *TextMgr::stringPrintf(const char *originalText) {
+@@ -1344,7 +1433,10 @@ char *TextMgr::stringPrintf(const char *originalText) {
  				break;
  			case 'g':
  				i = strtoul(originalText, nullptr, 10) - 1;
@@ -648,7 +744,7 @@ index cc02816b..d06fd0fb 100644
  				break;
  			case 'w':
  				i = strtoul(originalText, nullptr, 10) - 1;
-@@ -1356,8 +1438,12 @@ char *TextMgr::stringPrintf(const char *originalText) {
+@@ -1356,8 +1448,12 @@ char *TextMgr::stringPrintf(const char *originalText) {
  				break;
  			case 'm':
  				i = strtoul(originalText, nullptr, 10) - 1;

@@ -43,7 +43,9 @@ ChtGuiFont::ChtGuiFont(const Graphics::Font *base, int w, int h)
 }
 
 ChtGuiFont::~ChtGuiFont() {
-	delete _base;
+	// 不刪 _base:被包住的字型由 FontManager 擁有(ThemeEngine 包裝成功時會另外
+	// 以 "<name>.chtbase" 登記給它)。這裡若也 delete,同一顆字型就會有兩個擁有者,
+	// 離開 ScummVM 時第二次 delete 會踩到已釋放的記憶體。
 }
 
 // The GUI builds its fonts long before any engine starts, so the game's extra
@@ -107,8 +109,6 @@ ChtGuiFont *ChtGuiFont::load(const Common::Path &filename, const Graphics::Font 
 	}
 
 	if (font->_index.empty()) {
-		// Do not delete the wrapped font here: ownership only transfers on success.
-		font->_base = nullptr;
 		delete font;
 		return nullptr;
 	}

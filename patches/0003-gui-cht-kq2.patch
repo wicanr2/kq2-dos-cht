@@ -1,5 +1,5 @@
 diff --git a/gui/ThemeEngine.cpp b/gui/ThemeEngine.cpp
-index 118e3ff7..5314cf24 100644
+index 118e3ff7..a8d26564 100644
 --- a/gui/ThemeEngine.cpp
 +++ b/gui/ThemeEngine.cpp
 @@ -41,6 +41,7 @@
@@ -10,7 +10,7 @@ index 118e3ff7..5314cf24 100644
  #include "gui/ThemeEngine.h"
  #include "gui/ThemeEval.h"
  #include "gui/ThemeParser.h"
-@@ -1853,6 +1854,17 @@ const Graphics::Font *ThemeEngine::loadFont(const Common::String &filename, cons
+@@ -1853,6 +1854,36 @@ const Graphics::Font *ThemeEngine::loadFont(const Common::String &filename, cons
  			font = Graphics::BdfFont::scaleFont((const Graphics::BdfFont *)font, pointsize);
  	}
  
@@ -20,9 +20,28 @@ index 118e3ff7..5314cf24 100644
 +	// ETEN bitmap font instead. Single-byte text keeps rendering through the
 +	// original font, and the wrapper reports the original height, so English GUI
 +	// text and widget layout are untouched whether or not the file is present.
++	//
++	// 只包裝「這一次真的載進來」的字型。上面兩個 load 函式開頭都會先問
++	// FontMan.getFontByName() 拿快取,主題重載(換解析度/refresh)時拿回來的就是上一輪
++	// 包好的 ChtGuiFont;再包一層會讓兩個 wrapper 同時登記在 FontManager::_ownedFonts,
++	// 結束時先 delete 內層、再 delete 外層 → 外層解構子對已釋放的 _base 再 delete,
++	// 離開 ScummVM 時 segfault(GitHub issue #1,macOS 崩潰堆疊指到 ~ChtGuiFont)。
++	// 同一個判斷也擋掉 base 是內建 g_sysfont 的情形(那顆不歸我們刪)。
 +	if (font) {
-+		if (const Graphics::Font *chtFont = ChtGuiFont::load("kq2_gui.fnt", font))
++		if (FontMan.getFontByName(fontName) == font) {
++			// 這顆是上面兩個 load 函式從 FontManager 快取拿回來的,也就是前一次主題載入
++			// 已經包裝並登記過的 ChtGuiFont。再包一層會多出一個沒人認得的擁有者。
++			debug(1, "ChtGuiFont: '%s' 來自字型快取(已包裝過),不重複包裝", fontName.c_str());
++		} else if (const Graphics::Font *chtFont = ChtGuiFont::load("kq2_gui.fnt", font)) {
++			// 把被包住的原字型也登記給 FontManager(名字加後綴),讓 FontManager 成為它的
++			// 唯一擁有者;ChtGuiFont 只借用不擁有。
++			// [雷] 原本 ChtGuiFont 解構時 delete _base,只要那顆 base 另外還有人擁有
++			//(主題重載時的快取、或內建 g_sysfont),離開 ScummVM 時就會 delete 兩次 →
++			// macOS 上崩在 ~ChtGuiFont(GitHub issue #1,兩軌都會)。改成單一擁有者後,
++			// 不論誰包了誰、包幾層,每顆字型都只被 FontManager 釋放一次。
++			FontMan.assignFontToName(fontName + ".chtbase", font);
 +			font = chtFont;
++		}
 +	}
 +
  	// If the font is successfully loaded store it in the font manager.

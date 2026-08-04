@@ -54,8 +54,13 @@ public:
 	/**
 	 * Load the CHT bitmap font and wrap @p base with it.
 	 *
-	 * Takes ownership of @p base. Returns nullptr when the font file is absent
-	 * or malformed, in which case the caller keeps using @p base unchanged.
+	 * Does *not* take ownership of @p base: the wrapper only borrows it, and the
+	 * caller is responsible for keeping it alive (ThemeEngine hands it to the
+	 * FontManager, which is then its single owner). Two owners for one font is
+	 * what made ScummVM crash on exit inside this destructor.
+	 *
+	 * Returns nullptr when the font file is absent or malformed, in which case
+	 * the caller keeps using @p base unchanged.
 	 */
 	static ChtGuiFont *load(const Common::Path &filename, const Graphics::Font *base);
 

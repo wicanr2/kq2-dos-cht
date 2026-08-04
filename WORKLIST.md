@@ -112,3 +112,45 @@
 - [ ] AGS 長字串斷行混雜態靜態核對(deploy 後未跑完整 crawl 比對;實機抽查已過)
 - [ ] 兩軌完整 playtest(玩家路徑走到通關;現況:AGI 開場/物品/選單、AGS 片頭/選單/
   開場對話實機驗證過)
+
+## v1.0.1 修訂(2026-08-04,GitHub issue #1 回報三項)
+
+回報者:wesley316-Guybrush(macOS 26.6,Apple Silicon)。三項各自的成因與修法:
+
+- [x] **離開 ScummVM 時 segfault(AGI/AGS 兩軌都會)**。崩潰堆疊指到
+  `~ChtGuiFont` → `~FontManager`,而 `~ChtGuiFont` 唯一碰到的指標就是 `_base`。
+  成因是**同一顆字型有兩個擁有者**:`ThemeEngine::loadFont()` 內部的
+  `loadScalableFont()`/`loadFont()` 開頭都會先問 `FontMan.getFontByName()` 拿快取,
+  而 `GuiManager::screenChange()` → `_theme->refresh()` → `init()` → `loadTheme()`
+  會讓整套字型再載一次;第二次拿回來的是上一輪已經包好的 `ChtGuiFont`,再包一層就有
+  兩個 wrapper 都登記在 `FontManager::_ownedFonts`,結束時先刪內層(連同 base)、
+  再刪外層 → 外層對已釋放的 base 再 delete。
+  修法(兩層,把「兩個擁有者」這個類別整個消掉,不只堵一條路徑):
+  ① 快取拿回來的字型不重複包裝;② `ChtGuiFont` 改成**只借用不擁有** base,
+  base 另以 `<name>.chtbase` 登記給 FontManager,由它單一釋放。
+  **[驗證界線]** headless Linux 跑「啟動器→進遊戲→回啟動器→離開」「F5 全域選單」
+  「視窗改尺寸」等流程都沒能讓主題重載,因此**觸發條件只在 macOS 端成立、本機未重現**;
+  上面是從堆疊+程式碼推出的機制,修法涵蓋所有會產生第二個擁有者的路徑。
+- [x] **AGI 選單反白後字不見**。`drawBig5CharacterOnDisplay()` 早期把
+  `background==0` 當透明不填底,而反白選單的意圖色正是「前景 15/背景 0」——原生
+  `drawCharacterOnDisplay()` 對每個非字形像素都會寫 background(AGI 沒有透明字格),
+  少了黑底,白字就落在白色選單盒上整個消失。改為一律填底。
+  **[雷·差點寫成迴歸]** 直接改成「一律填底」會**弄壞物品欄**:那是文字模式畫面,
+  `calculateTextBackground()` 在非 `gfxMode` 時一律回 0,真正的顏色在 `combined*` 裡,
+  拿 `background=0` 去填會變成一頁白底上一條條黑棒。最終版在
+  `displayBig5Character()` 依 `_game.gfxMode` 選欄位:圖形模式取 foreground/background,
+  文字模式取 combinedForeground/combinedBackground。兩種模式都實機截圖驗過。
+- [x] **AGI 選單關閉後畫面殘留**。`addMenu()`/`addMenuItem()` 的 `textLen`、
+  `maxItemTextLen`、`column` 全是照**英文 byte 長度**算的,而中文是繪製時才換的:
+  例「Quit  <Alt-Z>」14 欄、中譯「離開       <Alt-Z>」17 欄 → 多出 3 欄畫在選單盒外,
+  關閉時 `render_Block()` 用盒寬還原,蓋不到那 3 欄(回報影片裡卡在畫面上的「Z>」)。
+  修法:選單文字在**加入時**就換中譯,長度改算顯示欄寬(Big5 一字 1 欄);
+  選單列截斷也改成以欄為單位(原本逐 byte 刪會把 Big5 字砍成半個)。
+- [x] **macOS full 包啟動器**。回報者自己改了一份可用的 `PLAY-KQ2-CHT.command`,
+  差異採納兩點:① 設定檔改成**每次啟動重寫**(舊版只在檔案不存在時寫,玩家搬過資料夾
+  之後留下的絕對路徑就永遠是錯的,ScummVM 開起來是空清單且無錯誤訊息);
+  ② 改成終端機選版本後**直接啟動對應 target**,不再多繞一層 ScummVM 圖形清單。
+  回報者另加的 `gui_saveload_chooser=list`(迴避存檔選單崩潰)**沒有採納**——
+  若那也是同一個字型擁有權問題,修完就不該再發生;留著反而會蓋掉驗證訊號。
+- 同血統的碼 KQ3 一併修(KQ3 AGI 沒有選單系統,選單那條在該作是靜置的;
+  繪字與 GUI 字型兩條都會生效)。KQ1 這次未動。
