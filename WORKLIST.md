@@ -154,3 +154,10 @@
   若那也是同一個字型擁有權問題,修完就不該再發生;留著反而會蓋掉驗證訊號。
 - 同血統的碼 KQ3 一併修(KQ3 AGI 沒有選單系統,選單那條在該作是靜置的;
   繪字與 GUI 字型兩條都會生效)。KQ1 這次未動。
+
+- [x] **Release v1.0.1 上線**:https://github.com/wicanr2/kq2-dos-cht/releases/tag/v1.0.1
+  (三平台 patch 四檔 + 推廣片;dist-all/ 三平台 full 同步重打包)。
+  驗收:六包 12/12 PASS(`tools/verify_packages.sh`,含正對照 selfcheck)、
+  出貨 AppImage 實跑、Windows patch 包 wine 實跑、macOS binary 內含 `.chtbase`
+  字串確認 CI 編到新碼。issue #1 已回覆但**保持開啟**,等回報者用 v1.0.1 驗
+  「離開」與「存讀檔(用預設格狀選單,不加 gui_saveload_chooser=list)」。
