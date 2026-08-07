@@ -16,7 +16,7 @@ index aea123a4..8897db13 100644
  	// or if selected loop has no frames, then try select any first loop that has frames.
  	// NOTE: although this may seem like a weird solution to a problem,
 diff --git a/engines/ags/engine/ac/global_audio.cpp b/engines/ags/engine/ac/global_audio.cpp
-index 8dea2bb4..ecc2d6d8 100644
+index 8dea2bb4..1cbbcf58 100644
 --- a/engines/ags/engine/ac/global_audio.cpp
 +++ b/engines/ags/engine/ac/global_audio.cpp
 @@ -25,6 +25,7 @@
@@ -48,7 +48,7 @@ index 8dea2bb4..ecc2d6d8 100644
 +// Deliberately hooked here rather than in IsTranslationAvailable(): room scripts
 +// use that call to choose between the baked-in English credit artwork and drawn
 +// translated text, and they must keep seeing the translation.
-+static bool cht_keep_voice_with_translation() {
++bool cht_keep_voice_with_translation() {
 +	if (!_GP(play).voice_avail)
 +		return false;
 +	if (ConfMan.hasKey("cht_ags_voice_with_tra") && !ConfMan.getBool("cht_ags_voice_with_tra"))
@@ -83,6 +83,22 @@ index 8dea2bb4..ecc2d6d8 100644
  	_GP(play).speech_mode = (SpeechMode)newmod;
  }
  
+diff --git a/engines/ags/engine/ac/global_audio.h b/engines/ags/engine/ac/global_audio.h
+index fb398ddc..47a0645c 100644
+--- a/engines/ags/engine/ac/global_audio.h
++++ b/engines/ags/engine/ac/global_audio.h
+@@ -26,6 +26,11 @@
+ 
+ namespace AGS3 {
+ 
++// CHT: true when the official voice pack is installed and a translation is
++// loaded, i.e. when the remake's "a translation means text-only" behaviour has
++// to be declined. See global_audio.cpp.
++bool    cht_keep_voice_with_translation();
++
+ void    StopAmbientSound(int channel);
+ void    PlayAmbientSound(int channel, int sndnum, int vol, int x, int y);
+ int     IsChannelPlaying(int chan);
 diff --git a/engines/ags/engine/ac/room.cpp b/engines/ags/engine/ac/room.cpp
 index 8e4d11f3..6fc03465 100644
 --- a/engines/ags/engine/ac/room.cpp
@@ -141,6 +157,28 @@ index 8e4d11f3..6fc03465 100644
  void load_new_room(int newnum, CharacterInfo *forchar) {
  
  	debug_script_log("Loading room %d", newnum);
+diff --git a/engines/ags/engine/game/savegame.cpp b/engines/ags/engine/game/savegame.cpp
+index 8997e1d6..9e298c6c 100644
+--- a/engines/ags/engine/game/savegame.cpp
++++ b/engines/ags/engine/game/savegame.cpp
+@@ -446,6 +446,17 @@ HSaveError DoAfterRestore(const PreservedParams &pp, RestoredData &r_data) {
+ 	_GP(play).voice_avail = pp.SpeechVOX;
+ 	_GP(play).separate_music_lib = pp.MusicVOX;
+ 
++	// CHT: speech mode and volume live in the savegame, so a save written before
++	// this fix (or by the stock remake) restores the text-only state the game set
++	// for translated runs and stays mute. Re-apply the policy here as well, or
++	// existing saves would never get the voice-over back.
++	if (cht_keep_voice_with_translation()) {
++		if (_GP(play).speech_mode == kSpeech_TextOnly)
++			_GP(play).speech_mode = kSpeech_VoiceText;
++		if (_GP(play).speech_volume == 0)
++			_GP(play).speech_volume = 255;
++	}
++
+ 	// Restore particular game options that must not change at runtime
+ 	CopyPreservedGameOptions(_GP(game), pp);
+ 
 diff --git a/engines/ags/engine/main/engine.cpp b/engines/ags/engine/main/engine.cpp
 index bb406b57..7b556b10 100644
 --- a/engines/ags/engine/main/engine.cpp
