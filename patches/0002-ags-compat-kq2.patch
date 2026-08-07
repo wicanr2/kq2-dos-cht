@@ -15,6 +15,74 @@ index aea123a4..8897db13 100644
  	// If current loop property exceeds number of loops,
  	// or if selected loop has no frames, then try select any first loop that has frames.
  	// NOTE: although this may seem like a weird solution to a problem,
+diff --git a/engines/ags/engine/ac/global_audio.cpp b/engines/ags/engine/ac/global_audio.cpp
+index 8dea2bb4..ecc2d6d8 100644
+--- a/engines/ags/engine/ac/global_audio.cpp
++++ b/engines/ags/engine/ac/global_audio.cpp
+@@ -25,6 +25,7 @@
+ #include "ags/shared/ac/game_setup_struct.h"
+ #include "ags/engine/ac/game_state.h"
+ #include "ags/engine/ac/global_audio.h"
++#include "ags/engine/ac/global_translation.h"
+ #include "ags/engine/ac/lip_sync.h"
+ #include "ags/engine/ac/path_helper.h"
+ #include "ags/engine/debugging/debug_log.h"
+@@ -34,11 +35,31 @@
+ #include "ags/engine/media/audio/audio_system.h"
+ #include "ags/engine/ac/timer.h"
+ #include "ags/shared/util/string_compat.h"
++#include "common/config-manager.h"
+ 
+ namespace AGS3 {
+ 
+ using namespace AGS::Shared;
+ 
++// CHT: AGDI's King's Quest II remake equates "a translation is loaded" with
++// "this is a text-only localisation": game_start and the title room both call
++// SetVoiceMode(0) + SetSpeechVolume(0) when a .tra is present, and the two
++// in-game controls that would switch the voice back on (options button and
++// hotkey) are gated on the same IsTranslationAvailable() check, so the player
++// cannot undo it. We ship the Chinese translation alongside the official speech
++// pack, so those two calls are declined while a voice pack is installed.
++// Set cht_ags_voice_with_tra=false for the remake's stock behaviour.
++// Deliberately hooked here rather than in IsTranslationAvailable(): room scripts
++// use that call to choose between the baked-in English credit artwork and drawn
++// translated text, and they must keep seeing the translation.
++static bool cht_keep_voice_with_translation() {
++	if (!_GP(play).voice_avail)
++		return false;
++	if (ConfMan.hasKey("cht_ags_voice_with_tra") && !ConfMan.getBool("cht_ags_voice_with_tra"))
++		return false;
++	return IsTranslationAvailable() != 0;
++}
++
+ void StopAmbientSound(int channel) {
+ 	if ((channel < NUM_SPEECH_CHANS) || (channel >= _GP(game).numGameChannels))
+ 		quitprintf("!StopAmbientSound: invalid channel %d, supported %d - %d",
+@@ -425,6 +446,11 @@ void SetSpeechVolume(int newvol) {
+ 	if ((newvol < 0) || (newvol > 255))
+ 		quit("!SetSpeechVolume: invalid volume - must be from 0-255");
+ 
++	// CHT: decline the mute that comes with the "translation means text-only"
++	// branch; see cht_keep_voice_with_translation().
++	if ((newvol == 0) && cht_keep_voice_with_translation())
++		return;
++
+ 	auto *ch = AudioChans::GetChannel(SCHAN_SPEECH);
+ 	if (ch)
+ 		ch->set_volume255(newvol);
+@@ -434,6 +460,11 @@ void SetSpeechVolume(int newvol) {
+ void SetVoiceMode(int newmod) {
+ 	if ((newmod < kSpeech_First) || (newmod > kSpeech_Last))
+ 		quitprintf("!SetVoiceMode: invalid mode number %d", newmod);
++
++	// CHT: keep the voice-over on; see cht_keep_voice_with_translation().
++	if ((newmod == kSpeech_TextOnly) && cht_keep_voice_with_translation())
++		newmod = kSpeech_VoiceText;
++
+ 	_GP(play).speech_mode = (SpeechMode)newmod;
+ }
+ 
 diff --git a/engines/ags/engine/ac/room.cpp b/engines/ags/engine/ac/room.cpp
 index 8e4d11f3..6fc03465 100644
 --- a/engines/ags/engine/ac/room.cpp

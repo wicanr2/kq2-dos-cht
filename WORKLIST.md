@@ -161,3 +161,34 @@
   出貨 AppImage 實跑、Windows patch 包 wine 實跑、macOS binary 內含 `.chtbase`
   字串確認 CI 編到新碼。issue #1 已回覆但**保持開啟**,等回報者用 v1.0.1 驗
   「離開」與「存讀檔(用預設格狀選單,不加 gui_saveload_chooser=list)」。
+
+## issue #2 修訂(2026-08-07):AGS 軌完全沒有語音
+
+回報者:wesley316-Guybrush(macOS 26.6)。**不是語音包或 ScummVM 的問題,是 AGDI 的
+腳本把「有翻譯檔」當成「純文字在地化」,自己把語音關掉,還順手鎖住開關。**
+
+- **排除資料面**:照 ScummVM 的 `ReadSingleFileLib` 逐筆解 `speech.vox`/`music.vox`
+  的 CLIB 索引(1,127 / 131 筆),每筆起始都是 `OggS`,索引結尾 + Σ大小 = 檔案大小,差 0。
+- **定位**:在語音載入路徑加暫時性 log 重編 → `play_voice_speech(...) should=0 mode=0`,
+  `mode=0` 是 `kSpeech_TextOnly`,引擎**連 .ogg 都沒去開**。
+  → 回報者 log 裡的 `Could not create Vorbis stream (-132)` 與語音無關,是別條路徑的雜訊。
+- **根因**(反編譯 `globalscript` 的 `game_start`):
+  `if (IsTranslationAvailable()==0) { 有 vox 就 SetVoiceMode(1) } else { SetVoiceMode(0) }`。
+  遊戲內切語音的兩個入口(`interface_click` GUI6/物件14、`on_key_press`)最外層條件
+  同樣是 `IsTranslationAvailable()==0` → 掛著 `chinese.tra` 時按了沒反應。
+- **[雷·第一版修錯地方]** 先做成「`game_start` 期間讓 `IsTranslationAvailable()` 回 0」,
+  實測**完全沒效**:主選單所在的 room 288 進場時又跑一次同樣判斷,而且那條分支還
+  `SetSpeechVolume(0)`。教訓:這種「條件散在多個房間腳本」的行為,攔某一個呼叫點沒有用,
+  要攔的是**動作本身**。
+- **定案修法**(`0002-ags-compat-kq2.patch`,`global_audio.cpp`):有語音包且掛著翻譯時,
+  `SetVoiceMode(kSpeech_TextOnly)` 視為 `kSpeech_VoiceText`、`SetSpeechVolume(0)` 直接
+  忽略。`cht_ags_voice_with_tra=false` 可退回原始行為。
+  **刻意不改 `IsTranslationAvailable()`**:ROOM200/rooM289 等房間用它決定「播內建英文
+  美術 credits 還是畫翻譯文字」,全域造假會讓中文 credits 退回英文美術。
+- **驗收**:同一條 headless 腳本跑兩次(修正生效 vs `cht_ags_voice_with_tra=false`),
+  `SDL_AUDIODRIVER=disk` 側錄比對——前 120 秒(片頭/選單/credits)兩次逐段 RMS 幾乎相同,
+  對白開始後修正版 1449→3453、對照版 819→1586,**差 2~3 倍**,對應 log 裡 12 段語音
+  `loaded=1`;同一輪截圖確認中文字幕與人像框正常(英文語音＋繁中字幕成立)。
+- **順帶澄清**:`Failed to find RIFF header! / Unable to decode video '1.vf1'` 不是缺陷。
+  ScummVM 對不認得的副檔名依序試 AVI→MPEG→Theora,那兩行是第一順位 AVI 猜錯的雜訊,
+  MPEG 解碼器有接手成功(headless 截到 Tierra 動態 logo 可證)。

@@ -25,10 +25,14 @@ cp ../patches/chtfont.h ../patches/chtfont.cpp gui/
 
 `chtfont.{h,cpp}`(GUI 字型)是新增檔案,patch 裡沒有,要整檔複製。
 
-AGS 軌的 0002 patch 只有三個相容修正 + 一個 config-gated dump hook,**不含任何翻譯內容**:
+AGS 軌的 0002 patch 只有四個相容修正 + 一個 config-gated dump hook,**不含任何翻譯內容**:
 - viewless 角色 guard(AGDI 用 view=-2 的隱形角色,上游 assert 會炸)
 - TTF 行距:`cht_font_realheight=true` 時 CompatHeight 用字型 VExtent 跨度(倚天 TTF
   的 alfont 相容模式 RealHeight 低報,多行訊息框疊行)
+- 掛翻譯檔時保住官方語音:AGDI 把「有 .tra」等同「純文字在地化」,`game_start` 與標題
+  房間都會 `SetVoiceMode(0)` + `SetSpeechVolume(0)`,而遊戲內兩個切換入口又被同一個
+  `IsTranslationAvailable()` 條件擋住,玩家救不回來 → 有語音包時婉拒這兩個呼叫
+  (`cht_ags_voice_with_tra=false` 回到原始行為)
 - AssetManager 尾端 fallback 到 ScummVM SearchMan(`chinese.tra`/`agsfnt*.ttf` 可放
   extrapath,不必塞進玩家遊戲夾)
 - `cht_dump_strings=true` 時 dump 全字串(重生翻譯 skeleton 用,玩家用不到)
