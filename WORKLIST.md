@@ -204,3 +204,11 @@
 - **[小雷] 反查旗標別用 `grep "^USE_XXX = 1" config.mk`**(模板 ⑥ 步驟四的寫法):
   configure 對 MPEG2 寫的是 `USE_MPEG2=1`,沒有空格,這個 pattern 會誤報成「沒開」。
   用 `^USE_XXX ?= ?1`,或照 BUILD.md §3 改查 `config.h` 的 `#define`。
+
+- [x] **Release v1.0.3 上線**:https://github.com/wicanr2/kq2-dos-cht/releases/tag/v1.0.3
+  (三平台 patch 四檔 + 推廣片;dist-all/ 三平台 full 同步重打包,ENGINE.txt 指紋重算,
+  macOS 那筆取自 CI run 31165730912 產出的 .app 本體)。
+  驗收:六包 12/12 PASS(`tools/verify_packages.sh real`)+ selfcheck 正對照三條都叫得出來。
+  issue #2 已回覆但**保持開啟**,等回報者用 v1.0.3 實機確認語音與字幕。
+  **[雷] 第一輪 macOS CI 白跑**:存檔那條缺口是在 CI 快跑完時才發現的,artifact 不含它 →
+  取消重跑,多花約 25 分鐘。教訓:CI 這種慢迴圈,要等本機驗收全部收斂再送。
