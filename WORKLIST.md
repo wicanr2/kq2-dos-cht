@@ -185,6 +185,11 @@
   忽略。`cht_ags_voice_with_tra=false` 可退回原始行為。
   **刻意不改 `IsTranslationAvailable()`**:ROOM200/rooM289 等房間用它決定「播內建英文
   美術 credits 還是畫翻譯文字」,全域造假會讓中文 credits 退回英文美術。
+- **[雷·差點漏掉] 存檔會把靜音狀態一起還原**。`speech_mode` 與 `speech_volume` 都寫在 AGS
+  存檔裡,`DoAfterRestore` 照樣讀回來 → 只修「設定當下」的話,**有存檔的玩家換了新引擎依然
+  沒有語音**(回報者就有存檔)。在 `DoAfterRestore` 一併套用同一套判斷;實測同期存檔
+  `kq2agdi.999` 還原前 `mode=0 vol=0`、套用後 `mode=1 vol=255`。
+  教訓:改「執行期狀態」的修正,一律要問這個狀態存不存進存檔。
 - **驗收**:同一條 headless 腳本跑兩次(修正生效 vs `cht_ags_voice_with_tra=false`),
   `SDL_AUDIODRIVER=disk` 側錄比對——前 120 秒(片頭/選單/credits)兩次逐段 RMS 幾乎相同,
   對白開始後修正版 1449→3453、對照版 819→1586,**差 2~3 倍**,對應 log 裡 12 段語音
@@ -192,3 +197,10 @@
 - **順帶澄清**:`Failed to find RIFF header! / Unable to decode video '1.vf1'` 不是缺陷。
   ScummVM 對不認得的副檔名依序試 AVI→MPEG→Theora,那兩行是第一順位 AVI 猜錯的雜訊,
   MPEG 解碼器有接手成功(headless 截到 Tierra 動態 logo 可證)。
+- **打包驗收**:出貨的 Linux full AppImage 重跑同一條側錄,對白段 1226→3403,與開發樹
+  一致;Windows exe 與 zip 內的 exe 都含 `cht_ags_voice_with_tra`,wine headless 實跑
+  辨識遊戲、`Voice pack found`、翻譯初始化均正常(停在片頭影片是容器無音訊裝置的
+  已知假象,見決策 5);mingw 六旗標反查全開。
+- **[小雷] 反查旗標別用 `grep "^USE_XXX = 1" config.mk`**(模板 ⑥ 步驟四的寫法):
+  configure 對 MPEG2 寫的是 `USE_MPEG2=1`,沒有空格,這個 pattern 會誤報成「沒開」。
+  用 `^USE_XXX ?= ?1`,或照 BUILD.md §3 改查 `config.h` 的 `#define`。
